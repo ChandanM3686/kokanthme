@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 124">
+  <!-- location pin -->
+  <path d="M50 3C24.6 3 5 22.6 5 47c0 30 45 74 45 74s45-44 45-74C95 22.6 75.4 3 50 3z" fill="#c8532e"/>
+  <circle cx="50" cy="46" r="32" fill="#f7ecd8"/>
+  <!-- sun -->
+  <circle cx="64" cy="54" r="11" fill="#f2c79a" opacity=".7"/>
+  <!-- palm trunk -->
+  <path d="M40 80 C44 64 46 48 52 30" fill="none" stroke="#c8532e" stroke-width="5" stroke-linecap="round"/>
+  <!-- palm fronds -->
+  <g fill="#1d6b3f">
+    <path d="M52 30 C40 18 26 20 18 30 C30 24 42 26 52 32z"/>
+    <path d="M52 30 C44 14 30 10 22 16 C34 16 45 22 52 32z"/>
+    <path d="M52 30 C56 14 68 8 78 12 C66 16 58 22 52 32z"/>
+    <path d="M52 30 C66 20 80 22 86 32 C74 27 62 28 52 32z"/>
+    <path d="M52 30 C62 30 72 38 74 48 C66 40 58 36 52 32z"/>
+    <path d="M52 30 C42 32 34 40 32 50 C40 42 46 36 52 32z"/>
+  </g>
+  <!-- hills & wave -->
+  <path d="M54 62 C62 54 70 52 80 60 L80 64 L54 64z" fill="#1d6b3f"/>
+  <path d="M38 72 C46 58 62 58 64 66 C58 62 50 64 48 70 C56 66 70 66 80 70 C76 76 64 78 50 78 C44 78 40 76 38 72z" fill="#1d6b3f"/>
+  <path d="M68 40 l3 -2 l3 2" fill="none" stroke="#1d6b3f" stroke-width="1.2"/>
+</svg>

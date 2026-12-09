@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koknat Me | Real Estate & Plots — Dream • Plan • Invest • Grow</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ TOP BAR ============ -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>🎉 Festive offer: 0% brokerage on 500+ new launches in Mumbai</span>
+      <span class="hide-sm">📞 1800-000-0000 &nbsp;|&nbsp; ✉ hello@koknatme.in</span>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark"><img src="logo.svg" alt="Koknat Me logo"></span><span class="logo-text">KOKNAT <b>ME</b><small>Real Estate &amp; Plots</small></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#projects">Buy</a>
+        <a href="#projects" data-tab-link="rent">Rent</a>
+        <a href="#projects">New Projects</a>
+        <a href="#localities">Localities</a>
+        <a href="#tools">Home Loan</a>
+        <a href="#trends">Price Trends</a>
+        <a href="#tools">Tools</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="city-btn" id="cityBtn">📍 Mumbai ▾</button>
+        <a href="#contact" class="btn btn-outline hide-sm">Post Property <span class="tag-free">FREE</span></a>
+        <button class="btn btn-primary" id="loginBtn">Login</button>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <div class="tagline">DREAM • PLAN • INVEST • GROW</div>
+      <div class="rating-badge">⭐ 4.8 &nbsp;|&nbsp; 12k+ Google reviews</div>
+      <h1>Find Your <span class="highlight" id="typeWord">Dream Home</span><br />in Mumbai</h1>
+      <p class="hero-sub">40,000+ verified properties · Zero brokerage · RERA-approved projects</p>
+
+      <!-- Search card -->
+      <div class="search-card">
+        <div class="search-tabs" id="searchTabs">
+          <button class="active" data-tab="buy">Buy</button>
+          <button data-tab="rent">Rent</button>
+          <button data-tab="projects">New Projects</button>
+          <button data-tab="commercial">Commercial</button>
+          <button data-tab="plots">Plots</button>
+        </div>
+        <div class="search-row">
+          <div class="search-input">
+            <span>🔍</span>
+            <input type="text" id="heroSearch" placeholder="Search locality, project or developer e.g. Powai, Thane..." autocomplete="off" />
+            <ul class="suggestions" id="suggestions"></ul>
+          </div>
+          <select id="heroBhk">
+            <option value="">BHK Type</option>
+            <option value="1">1 BHK</option>
+            <option value="2">2 BHK</option>
+            <option value="3">3 BHK</option>
+            <option value="4">4+ BHK</option>
+          </select>
+          <select id="heroBudget">
+            <option value="">Budget</option>
+            <option value="0-1">Under ₹1 Cr</option>
+            <option value="1-2">₹1 – 2 Cr</option>
+            <option value="2-5">₹2 – 5 Cr</option>
+            <option value="5-100">₹5 Cr+</option>
+          </select>
+          <button class="btn btn-primary btn-search" id="heroSearchBtn">Search</button>
+        </div>
+        <div class="search-extras">
+          <span class="muted">Popular:</span>
+          <button class="chip" data-loc="Andheri West">Andheri West</button>
+          <button class="chip" data-loc="Powai">Powai</button>
+          <button class="chip" data-loc="Thane West">Thane West</button>
+          <button class="chip" data-loc="Chembur">Chembur</button>
+          <button class="chip" data-loc="Kharghar">Kharghar</button>
+          <button class="chip" data-loc="Worli">Worli</button>
+          <span class="commute">🚆 Search by Metro / Rail line</span>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div><b class="counter" data-target="40000">0</b><b>+</b><span>Properties Sold</span></div>
+        <div><b class="counter" data-target="5000">0</b><b>+</b><span>Projects Listed</span></div>
+        <div><b class="counter" data-target="2">0</b><b>M+</b><span>Happy Buyers</span></div>
+        <div><b>₹</b><b class="counter" data-target="25000">0</b><b> Cr</b><span>Worth Transacted</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUICK CATEGORIES ============ -->
+  <section class="container categories">
+    <a href="#projects" class="cat" data-filter-status="Ready to Move"><span>🏠</span>Ready to Move</a>
+    <a href="#projects" class="cat" data-filter-status="Under Construction"><span>🏗️</span>Under Construction</a>
+    <a href="#projects" class="cat" data-filter-status="New Launch"><span>🚀</span>New Launch</a>
+    <a href="#projects" class="cat" data-filter-budget="0-1"><span>💰</span>Budget Homes</a>
+    <a href="#projects" class="cat" data-filter-budget="5-100"><span>💎</span>Luxury Homes</a>
+    <a href="#tools" class="cat"><span>🧮</span>EMI Calculator</a>
+  </section>
+
+  <!-- ============ FEATURED / EXCLUSIVE ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Koknat Me Exclusive</span>
+          <h2>Featured Projects in Mumbai</h2>
+        </div>
+        <div class="slider-nav">
+          <button id="featPrev">‹</button>
+          <button id="featNext">›</button>
+        </div>
+      </div>
+      <div class="featured-track" id="featuredTrack"></div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS GRID ============ -->
+  <section class="section section-alt" id="projects">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Handpicked for you</span>
+          <h2>New Projects in Mumbai</h2>
+          <p class="muted" id="resultCount">Showing all projects</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group" id="bhkFilter">
+          <button class="pill active" data-bhk="">All</button>
+          <button class="pill" data-bhk="1">1 BHK</button>
+          <button class="pill" data-bhk="2">2 BHK</button>
+          <button class="pill" data-bhk="3">3 BHK</button>
+          <button class="pill" data-bhk="4">4+ BHK</button>
+        </div>
+        <div class="filter-selects">
+          <select id="statusFilter">
+            <option value="">Possession: Any</option>
+            <option>Ready to Move</option>
+            <option>Under Construction</option>
+            <option>New Launch</option>
+          </select>
+          <select id="budgetFilter">
+            <option value="">Budget: Any</option>
+            <option value="0-1">Under ₹1 Cr</option>
+            <option value="1-2">₹1 – 2 Cr</option>
+            <option value="2-5">₹2 – 5 Cr</option>
+            <option value="5-100">₹5 Cr+</option>
+          </select>
+          <select id="sortFilter">
+            <option value="">Sort: Relevance</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+          <button class="btn btn-ghost" id="clearFilters">Clear All</button>
+        </div>
+      </div>
+
+      <div class="project-grid" id="projectGrid"></div>
+      <div class="empty" id="emptyState" hidden>
+        <p>😕 No projects match your filters.</p>
+        <button class="btn btn-primary" onclick="document.getElementById('clearFilters').click()">Reset filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOCALITIES ============ -->
+  <section class="section" id="localities">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Explore by area</span>
+          <h2>Top Localities in Mumbai</h2>
+        </div>
+      </div>
+      <div class="locality-grid" id="localityGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ DEVELOPERS ============ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Trusted builders</span>
+          <h2>Featured Developers</h2>
+        </div>
+      </div>
+      <div class="dev-grid" id="devGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ PRICE TRENDS ============ -->
+  <section class="section" id="trends">
+    <div class="container trends">
+      <div class="trends-text">
+        <span class="eyebrow">Property Price Insights</span>
+        <h2>Mumbai Price Trends</h2>
+        <p class="muted">Average price per sq.ft across popular localities. Updated quarterly from registered transactions (demo data).</p>
+        <div class="trend-tabs" id="trendTabs">
+          <button class="active" data-year="2024">2024</button>
+          <button data-year="2025">2025</button>
+          <button data-year="2026">2026</button>
+        </div>
+        <div class="trend-summary">
+          <div><b id="avgPrice">₹0</b><span>Avg. price / sq.ft</span></div>
+          <div><b class="up" id="yoy">▲ 0%</b><span>YoY growth</span></div>
+        </div>
+      </div>
+      <div class="chart" id="chart"></div>
+    </div>
+  </section>
+
+  <!-- ============ TOOLS ============ -->
+  <section class="section section-dark" id="tools">
+    <div class="container">
+      <div class="section-head light">
+        <div>
+          <span class="eyebrow">Smart tools</span>
+          <h2>Plan Your Purchase</h2>
+        </div>
+      </div>
+
+      <div class="tools-wrap">
+        <div class="tool-tabs" id="toolTabs">
+          <button class="active" data-tool="emi">🧮 EMI Calculator</button>
+          <button data-tool="stamp">📜 Stamp Duty</button>
+          <button data-tool="unit">📐 Unit Converter</button>
+        </div>
+
+        <!-- EMI -->
+        <div class="tool-panel active" id="tool-emi">
+          <div class="emi-inputs">
+            <label>Loan Amount <b id="loanVal">₹50,00,000</b>
+              <input type="range" id="loan" min="500000" max="50000000" step="100000" value="5000000" />
+            </label>
+            <label>Interest Rate (p.a.) <b id="rateVal">8.5%</b>
+              <input type="range" id="rate" min="6" max="15" step="0.1" value="8.5" />
+            </label>
+            <label>Tenure <b id="tenureVal">20 years</b>
+              <input type="range" id="tenure" min="1" max="30" step="1" value="20" />
+            </label>
+          </div>
+          <div class="emi-result">
+            <div class="donut" id="donut"><div><span>Monthly EMI</span><b id="emiVal">₹0</b></div></div>
+            <ul>
+              <li><i class="dot dot-a"></i>Principal <b id="prinVal">₹0</b></li>
+              <li><i class="dot dot-b"></i>Total Interest <b id="intVal">₹0</b></li>
+              <li>Total Payable <b id="totVal">₹0</b></li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Get Best Loan Offer</a>
+          </div>
+        </div>
+
+        <!-- Stamp duty -->
+        <div class="tool-panel" id="tool-stamp">
+          <div class="emi-inputs">
+            <label>Property Value (₹)
+              <input type="number" id="propVal" value="15000000" class="num" />
+            </label>
+            <label>Buyer
+              <select id="buyer" class="num">
+                <option value="m">Male</option>
+                <option value="f">Female (1% concession)</option>
+                <option value="j">Joint</option>
+              </select>
+            </label>
+          </div>
+          <div class="emi-result plain">
+            <ul>
+              <li>Stamp Duty <b id="sdVal">₹0</b></li>
+              <li>Registration <b id="regVal">₹30,000</b></li>
+              <li>Total <b id="sdTot">₹0</b></li>
+            </ul>
+            <p class="muted small">Mumbai (MCGM limits) — indicative rates for demo only.</p>
+          </div>
+        </div>
+
+        <!-- Unit converter -->
+        <div class="tool-panel" id="tool-unit">
+          <div class="emi-inputs">
+            <label>Value
+              <input type="number" id="unitIn" value="1000" class="num" />
+            </label>
+            <label>From
+              <select id="unitFrom" class="num">
+                <option value="1">Sq. Feet</option>
+                <option value="10.7639">Sq. Meter</option>
+                <option value="9">Sq. Yard</option>
+                <option value="43560">Acre</option>
+                <option value="1361">Guntha</option>
+              </select>
+            </label>
+            <label>To
+              <select id="unitTo" class="num">
+                <option value="1">Sq. Feet</option>
+                <option value="10.7639" selected>Sq. Meter</option>
+                <option value="9">Sq. Yard</option>
+                <option value="43560">Acre</option>
+                <option value="1361">Guntha</option>
+              </select>
+            </label>
+          </div>
+          <div class="emi-result plain">
+            <div class="unit-out"><b id="unitOut">0</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY US ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <div>
+          <span class="eyebrow">Why Koknat Me</span>
+          <h2>Everything You Need, In One Place</h2>
+        </div>
+      </div>
+      <div class="why-grid">
+        <div class="why"><span>🛡️</span><h4>RERA Verified</h4><p>Every project is checked against MahaRERA records.</p></div>
+        <div class="why"><span>💸</span><h4>Zero Brokerage</h4><p>Buy directly from developers with no hidden fees.</p></div>
+        <div class="why"><span>🤝</span><h4>Expert Advisors</h4><p>Dedicated relationship manager from search to keys.</p></div>
+        <div class="why"><span>🏦</span><h4>Home Loan Help</h4><p>Compare offers from 30+ banks in minutes.</p></div>
+        <div class="why"><span>🚗</span><h4>Free Site Visits</h4><p>Pick-up and drop for site visits across MMR.</p></div>
+        <div class="why"><span>🛋️</span><h4>Interiors</h4><p>End-to-end interior design at launch prices.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head center">
+        <div>
+          <span class="eyebrow">Happy homeowners</span>
+          <h2>What Our Buyers Say</h2>
+        </div>
+      </div>
+      <div class="testi-wrap">
+        <div class="testi-track" id="testiTrack"></div>
+        <div class="testi-dots" id="testiDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ + CONTACT ============ -->
+  <section class="section" id="contact">
+    <div class="container faq-contact">
+      <div>
+        <span class="eyebrow">Got questions?</span>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq" id="faq"></div>
+      </div>
+      <div class="contact-card">
+        <h3>Get a FREE Expert Consultation</h3>
+        <p class="muted">Share your requirement and our advisor will call you within 30 minutes.</p>
+        <form id="leadForm">
+          <input type="text" placeholder="Full Name" required />
+          <input type="tel" placeholder="Mobile Number" pattern="[0-9]{10}" title="10 digit mobile number" required />
+          <input type="email" placeholder="Email (optional)" />
+          <select required>
+            <option value="">I am looking for…</option>
+            <option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4+ BHK / Villa</option><option>Commercial</option>
+          </select>
+          <label class="check"><input type="checkbox" checked /> Send me updates on WhatsApp</label>
+          <button class="btn btn-primary btn-block" type="submit">Talk to an Expert</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APP BANNER ============ -->
+  <section class="container app-banner">
+    <div>
+      <h3>Home search, now in your pocket 📱</h3>
+      <p>Get instant alerts on new launches, price drops and exclusive offers.</p>
+    </div>
+    <div class="store-btns">
+      <a href="#" class="store">▶ Google Play</a>
+      <a href="#" class="store"> App Store</a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#" class="logo light"><span class="logo-mark"><img src="logo.svg" alt="Koknat Me logo"></span><span class="logo-text">KOKNAT <b>ME</b><small>Real Estate &amp; Plots</small></span></a>
+        <p>Real Estate &amp; Plots across Mumbai and the Konkan coast. Dream • Plan • Invest • Grow.</p>
+        <div class="socials"><a href="#">f</a><a href="#">in</a><a href="#">𝕏</a><a href="#">▶</a></div>
+      </div>
+      <div>
+        <h5>Popular Localities</h5>
+        <a href="#">Flats in Andheri West</a><a href="#">Flats in Powai</a><a href="#">Flats in Thane West</a><a href="#">Flats in Chembur</a><a href="#">Flats in Worli</a>
+      </div>
+      <div>
+        <h5>Tools</h5>
+        <a href="#tools">EMI Calculator</a><a href="#tools">Stamp Duty Calculator</a><a href="#tools">Unit Converter</a><a href="#trends">Price Trends</a><a href="#">Rent Agreement</a>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a href="#">About Us</a><a href="#">Careers</a><a href="#">Contact</a><a href="#">Privacy Policy</a><a href="#">Terms</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">© 2026 Koknat Me (demo). All project names and figures are illustrative.</div>
+  </footer>
+
+  <!-- ============ FLOATING ============ -->
+  <a href="#contact" class="whatsapp" title="Chat with us">💬</a>
+  <button class="to-top" id="toTop" title="Back to top">↑</button>
+
+  <!-- ============ MODAL ============ -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

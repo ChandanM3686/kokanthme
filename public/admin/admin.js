@@ -4,6 +4,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const money = (l) => (l >= 100 ? `₹${+(l / 100).toFixed(2)} Cr` : `₹${+(+l).toFixed(2)} L`);
 const when = (iso) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 const TYPES = ["Plot", "Orchard", "Bungalow", "Homestay", "Farmhouse"];
+const TYPE_LABEL = { Plot: "Plot / NA plot", Orchard: "Farm land", Bungalow: "Home / bungalow", Homestay: "Homestay land", Farmhouse: "Farmhouse" };
 const DISTRICTS = ["Raigad", "Ratnagiri", "Sindhudurg"];
 const PAPERS = [["7/12", "7/12 utara"], ["8A", "8A extract"], ["Ferfar", "Ferfar"], ["NA", "NA order"], ["CRZ", "CRZ status"], ["Mojni", "Mojni survey"], ["Title", "30-yr title search"]];
 const ENQ_STATUS = [["new", "New"], ["contacted", "Contacted"], ["visit-scheduled", "Visit scheduled"], ["visited", "Visited"], ["closed", "Closed"]];
@@ -90,6 +91,7 @@ async function refreshCount() {
 }
 
 /* ---------------- dashboard ---------------- */
+const hbars = (rows) => { const max = Math.max(1, ...rows.map((r) => r.n)); return `<div class="hbars">${rows.map((r) => `<div class="hb"><span>${esc(r.k)}</span><i style="--w:${(r.n / max) * 100}%"></i><b>${r.n}</b></div>`).join("")}</div>`; };
 async function dashboard() {
   setTitle("Dashboard");
   view().innerHTML = `<p class="muted">Loading…</p>`;
@@ -100,6 +102,28 @@ async function dashboard() {
       <div class="stat"><b>${s.published}</b><span>Live properties (of ${s.properties})</span></div>
       <div class="stat"><b>${s.visits}</b><span>Site-visit requests</span></div>
       <div class="stat"><b>${s.thisWeek}</b><span>Enquiries this week</span></div>
+    </div>
+    <div class="dash-grid">
+      <div class="panel">
+        <h3>Enquiries · last 14 days <span class="t-sub">${s.daily.reduce((t, x) => t + x.n, 0)} total</span></h3>
+        <div class="spark">${(() => { const max = Math.max(1, ...s.daily.map((x) => x.n)); return s.daily.map((x) => `<div class="bar" title="${x.d}: ${x.n}"><i style="--h:${(x.n / max) * 100}%"></i><em>${x.n || ""}</em><small>${x.d.slice(8)}</small></div>`).join(""); })()}</div>
+      </div>
+      <div class="panel">
+        <h3>Sales pipeline</h3>
+        <div class="funnel">${s.pipeline.map((x) => `<a href="#enquiries" class="stage ${x.k}"><b>${x.n}</b><span>${x.k}</span></a>`).join("")}</div>
+      </div>
+      <div class="panel">
+        <h3>Listings by type</h3>
+        ${hbars(s.byType.map((x) => ({ k: TYPE_LABEL[x.k] || x.k, n: x.n })))}
+        <h3 style="margin-top:18px">By district</h3>
+        ${hbars(s.byDistrict)}
+      </div>
+      <div class="panel">
+        <h3>Upcoming site visits</h3>
+        ${s.upcoming.length ? `<ul class="mini">${s.upcoming.map((e) => `<li><b>${esc(e.date)}</b> ${esc(e.slot || "")}<span>${esc(e.name)} · ${esc(e.propertyTitle || "General")}</span></li>`).join("")}</ul>` : `<p class="empty">No visits booked yet.</p>`}
+        <h3 style="margin-top:18px">Most enquired properties</h3>
+        ${s.top.length ? hbars(s.top.map((x) => ({ k: x.t, n: x.n }))) : `<p class="empty">No property enquiries yet.</p>`}
+      </div>
     </div>
     <div class="panel">
       <h3>Latest enquiries <a class="btn ghost sm" href="#enquiries">See all</a></h3>
@@ -122,7 +146,7 @@ async function properties() {
   view().innerHTML = `
     <div class="toolbar">
       <input class="grow" id="pSearch" placeholder="Search by name or place…" />
-      <select id="pType"><option value="">All types</option>${TYPES.map((t) => `<option>${t}</option>`).join("")}</select>
+      <select id="pType"><option value="">All types</option>${TYPES.map((t) => `<option value="${t}">${TYPE_LABEL[t]}</option>`).join("")}</select>
       <select id="pStatus"><option value="">Any status</option><option value="available">Available</option><option value="booked">Booked</option><option value="sold">Sold</option><option value="hidden">Hidden</option></select>
       <a class="btn primary" href="#edit/new">+ Add property</a>
     </div>
@@ -211,7 +235,7 @@ async function editProperty(id) {
           <h3>Basics</h3>
           <div class="fields">
             <div class="field full"><label for="f-title">Property name *</label><input id="f-title" name="title" required maxlength="120" value="${esc(p.title)}" placeholder="e.g. Sagar Kinara Sea-View Plot" /></div>
-            <div class="field"><label for="f-type">Type *</label><select id="f-type" name="type">${opt(TYPES, p.type)}</select></div>
+            <div class="field"><label for="f-type">Type *</label><select id="f-type" name="type">${TYPES.map((t) => `<option value="${t}" ${t === p.type ? "selected" : ""}>${TYPE_LABEL[t]}</option>`).join("")}</select></div>
             <div class="field"><label for="f-district">District *</label><select id="f-district" name="district">${opt(DISTRICTS, p.district)}</select></div>
             <div class="field"><label for="f-place">Village / town *</label><input id="f-place" name="place" required maxlength="60" value="${esc(p.place)}" placeholder="e.g. Kashid" /></div>
             <div class="field"><label for="f-price">Price in lakhs (₹) * <small>100 = ₹1 Cr</small></label><input id="f-price" name="price" type="number" step="0.01" min="0.01" required value="${esc(p.price)}" placeholder="e.g. 68" /></div>

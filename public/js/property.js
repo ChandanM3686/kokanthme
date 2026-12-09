@@ -1,4 +1,4 @@
-import { $, $$, esc, icon, money, api, loadSite, initHeader, openBooking, openBrochure, cardHTML, enhanceCards, initReveals, favs, wireWhatsApp, reducedMotion, TYPE } from "./common.js";
+import { $, $$, esc, icon, money, api, loadSite, initHeader, openBooking, openBrochure, cardHTML, enhanceCards, initReveals, initPropertyTransitions, favs, wireWhatsApp, reducedMotion, TYPE } from "./common.js";
 
 const PAPERS = [
   ["7/12", "7/12 utara"], ["8A", "8A extract"], ["Ferfar", "Ferfar (mutation)"], ["NA", "NA order"],
@@ -117,7 +117,30 @@ api("/api/properties").then((list) => {
   enhanceCards($("#similar"));
 }).catch(() => {});
 
+/* landing half of the card transition: shrink the full-screen photo into the gallery */
+const ov = $("#vtOverlay");
+if (ov) {
+  const gallery = $(".gallery");
+  gallery?.classList.remove("clip-reveal");
+  const target = gallery?.querySelector("button");
+  const land = () => {
+    if (!window.gsap || reducedMotion || !target) { ov.remove(); return; }
+    scrollTo(0, 0);
+    const r = target.getBoundingClientRect();
+    gsap.timeline({ onComplete: () => ov.remove() })
+      .to($(".vt-cap", ov), { y: -30, opacity: 0, duration: 0.35, ease: "power2.in" }, 0)
+      .to(ov, { top: r.top, left: r.left, width: r.width, height: r.height, borderRadius: getComputedStyle(gallery).borderRadius, duration: 1, ease: "power4.inOut" }, 0.1)
+      .from(".pd-head > *, .crumbs", { y: 30, opacity: 0, duration: 0.7, stagger: 0.08, ease: "power3.out" }, 0.55)
+      .from(".pd-layout > *", { y: 50, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power3.out" }, 0.7)
+      .to(ov, { opacity: 0, duration: 0.25 }, ">-0.05");
+  };
+  const img = $("img", ov);
+  img.complete ? requestAnimationFrame(land) : (img.onload = img.onerror = () => requestAnimationFrame(land));
+  setTimeout(() => ov.isConnected && land(), 1200);
+}
+
 initHeader();
+initPropertyTransitions();
 loadSite(site).then(() => wireWhatsApp());
 function boot() {
   if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);

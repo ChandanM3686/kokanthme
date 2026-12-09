@@ -9,9 +9,9 @@ export const money = (l) => (l >= 100 ? `₹${+(l / 100).toFixed(2)} Cr` : `₹$
 export const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const TYPE = {
   Plot: { label: "Plot", icon: "wave" },
-  Orchard: { label: "Orchard", icon: "mango" },
+  Orchard: { label: "Farm Land", icon: "palm" },
   Bungalow: { label: "Home", icon: "kaularu" },
-  Homestay: { label: "Homestay", icon: "palm" },
+  Homestay: { label: "Homestay Land", icon: "hodi" },
   Farmhouse: { label: "Farmhouse", icon: "coconut" },
 };
 
@@ -41,7 +41,7 @@ export function waLink(message) {
   const n = (site.whatsapp || "").replace(/\D/g, "");
   return n ? `https://wa.me/${n}?text=${encodeURIComponent(message)}` : "";
 }
-const defaultWaMessage = () => "Namaskar Koknat Me! I'm interested in property in the Konkan. Please share details.";
+const defaultWaMessage = () => "Namaskar Koknat Me! I'm looking for a plot / property in the Konkan. Please share details.";
 
 // Every element with [data-wa] becomes a WhatsApp link. data-wa holds the message (empty = default).
 export function wireWhatsApp(root = document) {
@@ -371,7 +371,7 @@ export function cardHTML(p) {
   return `
   <article class="card" data-tilt>
     <div class="card-img">
-      <div class="slides">${imgs.length ? imgs.map((im, i) => `<img src="${esc(im.thumb || im.src)}" alt="${esc(p.title)} photo ${i + 1}" loading="lazy" decoding="async">`).join("") : ""}</div>
+      <div class="slides">${imgs.length ? imgs.map((im, i) => `<img src="${esc(im.thumb || im.src)}" data-full="${esc(im.src)}" alt="${esc(p.title)} photo ${i + 1}" loading="lazy" decoding="async">`).join("") : ""}</div>
       ${imgs.length > 1 ? `<div class="dots">${imgs.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
       <div class="badges"><span class="badge ${p.district.toLowerCase()}">${esc(p.district)}</span>${statusBadge}</div>
       <button class="fav ${favs.has(p.id) ? "on" : ""}" data-fav="${esc(p.id)}" aria-label="Save ${esc(p.title)} to shortlist" aria-pressed="${favs.has(p.id)}">${icon("heart")}</button>
@@ -462,4 +462,68 @@ export function initReveals() {
     tl.to(el, { clipPath: "inset(0% 0 0 0)", duration: 1.2, ease: "power3.inOut" });
     if (img) tl.from(img, { scale: 1.3, duration: 1.4, ease: "power3.out" }, 0);
   });
+}
+
+/* ---------- property open transition ----------
+   Clicking a card expands its photo to fill the screen, then the property page starts with the
+   same full-screen photo (drawn by the server) and shrinks it into the gallery. One continuous move. */
+export function initPropertyTransitions() {
+  if (reducedMotion) return;
+  const prefetched = new Set();
+  const prefetch = (url) => {
+    if (prefetched.has(url)) return;
+    prefetched.add(url);
+    const l = document.createElement("link");
+    l.rel = "prefetch"; l.href = url;
+    document.head.append(l);
+  };
+  document.addEventListener("pointerover", (e) => {
+    const a = e.target.closest('a[href^="/property/"]');
+    if (a) prefetch(a.getAttribute("href"));
+  }, { passive: true });
+  document.addEventListener("touchstart", (e) => {
+    const a = e.target.closest('a[href^="/property/"]');
+    if (a) prefetch(a.getAttribute("href"));
+  }, { passive: true });
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="/property/"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.gsap) return;
+    const box = a.closest(".card")?.querySelector(".card-img") || (a.classList.contains("feat") ? a : null);
+    const shown = box && [...box.querySelectorAll("img")].find((im) => {
+      const r = im.getBoundingClientRect();
+      const br = box.getBoundingClientRect();
+      return r.left >= br.left - 2 && r.right <= br.right + 2;
+    });
+    if (!box || !shown) return;
+    e.preventDefault();
+    const url = a.getAttribute("href");
+    const slug = decodeURIComponent(url.split("/property/")[1] || "");
+    document.cookie = `km_vt=${encodeURIComponent(slug)}; path=/; max-age=30; samesite=lax`;
+
+    const card = a.closest(".card");
+    const title = card?.querySelector("h3")?.textContent || a.querySelector("h3")?.textContent || "";
+    const place = card?.querySelector(".loc")?.textContent || "";
+    const r = box.getBoundingClientRect();
+    const dim = document.createElement("div");
+    dim.className = "vt-dim";
+    const ov = document.createElement("div");
+    ov.className = "vt-overlay";
+    ov.innerHTML = `<img src="${esc(shown.currentSrc || shown.src)}" alt=""><div class="vt-cap"><small>Koknat Me</small><h2>${esc(title)}</h2>${place ? `<p>${esc(place)}</p>` : ""}</div>`;
+    document.body.append(dim, ov);
+    const full = shown.dataset.full;
+    if (full && full !== shown.src) { const big = new Image(); big.onload = () => ($("img", ov).src = full); big.src = full; }
+
+    gsap.set(ov, { top: r.top, left: r.left, width: r.width, height: r.height, borderRadius: getComputedStyle(box).borderRadius || 22 });
+    let gone = false;
+    const go = () => { if (!gone) { gone = true; location.href = url; } };
+    gsap.timeline({ onComplete: go })
+      .to(dim, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0)
+      .to(ov, { top: 0, left: 0, width: innerWidth, height: innerHeight, borderRadius: 0, duration: 0.85, ease: "power4.inOut" }, 0)
+      .from($(".vt-cap", ov).children, { y: 40, opacity: 0, duration: 0.6, stagger: 0.07, ease: "power3.out" }, 0.4);
+    setTimeout(go, 1800); // never strand the visitor if an animation frame is skipped
+  });
+
+  // coming back with the browser's Back button: clear any leftover overlay
+  addEventListener("pageshow", (e) => { if (e.persisted) $$(".vt-overlay, .vt-dim").forEach((n) => n.remove()); });
 }

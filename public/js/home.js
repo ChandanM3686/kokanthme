@@ -1,4 +1,4 @@
-import { $, $$, esc, icon, money, api, toast, loadSite, initHeader, openBooking, wireLeadForm, cardHTML, enhanceCards, magnetic, initReveals, reducedMotion, TYPE } from "./common.js";
+import { $, $$, esc, icon, money, api, toast, loadSite, initHeader, openBooking, wireLeadForm, cardHTML, enhanceCards, magnetic, initReveals, initPropertyTransitions, reducedMotion, TYPE } from "./common.js";
 
 /* ---------------- static content ---------------- */
 const IMG = (id, w = 800) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
@@ -11,23 +11,23 @@ const destinations = [
   { name: "Dapoli", mr: "दापोली", district: "Ratnagiri", known: "Cool hill air by the sea, Ladghar beach", rate: "₹2.6 L", time: "~5 hr", img: "photo-1499793983690-e29da59ef1c2" },
   { name: "Guhagar", mr: "गुहागर", district: "Ratnagiri", known: "Long clean beach, Vyadeshwar temple", rate: "₹1.8 L", time: "~6 hr", img: "photo-1506953823976-52e1fdc0149a" },
   { name: "Ganpatipule", mr: "गणपतीपुळे", district: "Ratnagiri", known: "Swayambhu Ganpati temple on the beach", rate: "₹2.0 L", time: "~7 hr", img: "photo-1512343879784-a960bf40e7f2" },
-  { name: "Ratnagiri", mr: "रत्नागिरी", district: "Ratnagiri", known: "Home of Hapus, Bhatye beach, Thibaw palace", rate: "₹2.3 L", time: "~7 hr", img: "photo-1507525428034-b723cf961d3e" },
-  { name: "Devgad", mr: "देवगड", district: "Sindhudurg", known: "Devgad Hapus orchards and a windmill coast", rate: "₹1.4 L", time: "~9 hr", img: "photo-1500382017468-9049fed747ef" },
+  { name: "Ratnagiri", mr: "रत्नागिरी", district: "Ratnagiri", known: "District town with Bhatye beach and Thibaw palace", rate: "₹2.3 L", time: "~7 hr", img: "photo-1507525428034-b723cf961d3e" },
+  { name: "Devgad", mr: "देवगड", district: "Sindhudurg", known: "Open farm land, a quiet harbour and a windmill coast", rate: "₹1.4 L", time: "~9 hr", img: "photo-1500382017468-9049fed747ef" },
   { name: "Malvan", mr: "मालवण", district: "Sindhudurg", known: "Sindhudurg fort, Tarkarli scuba, Malvani food", rate: "₹2.4 L", time: "~9.5 hr", img: "photo-1566073771259-6a8506099945" },
-  { name: "Vengurla", mr: "वेंगुर्ला", district: "Sindhudurg", known: "Cashew orchards, lighthouse, Sagareshwar beach", rate: "₹1.6 L", time: "~10 hr", img: "photo-1559827260-dc66d52bef19" },
+  { name: "Vengurla", mr: "वेंगुर्ला", district: "Sindhudurg", known: "Lighthouse, Sagareshwar beach and green farm land", rate: "₹1.6 L", time: "~10 hr", img: "photo-1559827260-dc66d52bef19" },
 ];
-const marquee = [["mango", "Ratnagiri Hapus"], ["coconut", "Naral paani"], ["hodi", "Hodi rides at sunset"], ["temple", "Ganpatipule"], ["fort", "Sindhudurg Fort"], ["rain", "Monsoon waterfalls"], ["cashew", "Vengurla kaju"], ["laterite", "Laal maati"], ["lighthouse", "Vengurla lighthouse"], ["train", "Konkan Railway"], ["kaularu", "Kaularu homes"], ["rangoli", "Rangoli at the door"]];
+const marquee = [["wave", "Sea-view plots"], ["doc", "7/12 verified"], ["kaularu", "Bungalow plots"], ["palm", "Farm land"], ["shield", "Clear titles"], ["pin", "Alibag"], ["pin", "Dapoli"], ["pin", "Malvan"], ["fort", "Fort-view land"], ["train", "Near Konkan Railway"], ["hodi", "Homestay land"], ["laterite", "Laal maati, strong foundations"]];
 const testimonials = [
   { q: "My aaji grew up in a village near Dapoli. Last summer we bought a kaularu house there, and now she spends every monsoon back home.", n: "Sneha D.", r: "Thane → Dapoli", c: "#c8532e" },
   { q: "The plot came with a clear 7/12, NA order and CRZ check. They handled the mojni and ferfar while I was in Pune.", n: "Rohan S.", r: "Pune → Guhagar", c: "#0e4d34" },
-  { q: "We came for a site visit and stayed for the Malvani fish thali. Now we own a small orchard in Devgad with 60 Hapus trees.", n: "The Parab family", r: "Dubai → Devgad", c: "#1f7a7a" },
+  { q: "We came for a site visit and stayed for the Malvani fish thali. Now we own a 10-guntha NA plot in Devgad with a view of the sea.", n: "The Parab family", r: "Dubai → Devgad", c: "#1f7a7a" },
   { q: "Ferry from Gateway, a short drive, and we're at our Alibag plot. Our kids now ask to go to 'the gaon' every weekend.", n: "Amit & Pooja K.", r: "Mumbai → Alibag", c: "#6b2142" },
 ];
 const faqs = [
   ["Can I buy land in the Konkan if I am not a farmer?", "Anyone can buy an NA (non-agricultural) plot. Agricultural land in Maharashtra is generally reserved for agriculturists, so we check your eligibility and suggest NA or converted plots where needed."],
   ["What is CRZ and why does it matter on the coast?", "CRZ (Coastal Regulation Zone) rules limit how close to the high-tide line you can build. We check the CRZ status of every coastal plot before listing it."],
   ["What is a 7/12 utara?", "It is the land record extract from the revenue department showing the owner, area and land use. We verify it along with the 8A, ferfar entries and a 30-year title search."],
-  ["Who looks after my land when I'm in Mumbai or abroad?", "We arrange local caretakers, fencing, orchard upkeep and homestay management with trusted people from the same village."],
+  ["Who looks after my land when I'm in Mumbai or abroad?", "We arrange local caretakers, fencing, plot upkeep and homestay management with trusted people from the same village."],
   ["When is the best time for a site visit?", "October to May is easiest for travel. The monsoon (June to September) is when the Konkan is greenest, though some village roads are slower then."],
   ["Do you charge any booking amount online?", "No. We never ask for money online. You pay only after visiting the land and checking the papers with your own lawyer if you wish."],
 ];
@@ -260,13 +260,21 @@ function tween(el, value) {
   gsap.to(o, { v: value, duration: 0.5, ease: "power2.out", onUpdate: () => (el.textContent = inr(o.v)) });
   el._v = value;
 }
-function calcHapus() {
-  const trees = +$("#trees").value, dz = +$("#yield").value, price = +$("#doz").value, cost = +$("#cost").value;
-  const gross = trees * dz * price, upkeep = (gross * cost) / 100;
-  $("#treesVal").textContent = trees; $("#yieldVal").textContent = dz; $("#dozVal").textContent = inr(price); $("#costVal").textContent = cost + "%";
-  $("#fruitVal").textContent = (trees * dz * 12).toLocaleString("en-IN");
-  $("#grossVal").textContent = inr(gross); $("#upkeepVal").textContent = inr(upkeep);
-  tween($("#netVal"), gross - upkeep);
+function calcCost() {
+  const g = +$("#guntha").value, rate = +$("#rateG").value, stamp = +$("#stamp").value, legal = +$("#legal").value;
+  const land = g * rate * 100000;
+  const duty = (land * stamp) / 100;
+  const reg = Math.min(land * 0.01, 30000);
+  $("#gunthaVal").textContent = `${g} guntha`;
+  $("#rateGVal").textContent = `₹${rate.toFixed(1)} L`;
+  $("#stampVal").textContent = `${stamp}%`;
+  $("#legalVal").textContent = inr(legal);
+  $("#landVal").textContent = inr(land);
+  $("#stampAmt").textContent = inr(duty);
+  $("#regAmt").textContent = inr(reg);
+  $("#legalAmt").textContent = inr(legal);
+  $("#sqftVal").textContent = `${(g * 1089).toLocaleString("en-IN")} sq.ft`;
+  tween($("#totalCost"), land + duty + reg + legal);
 }
 function calcUnit() {
   const v = Math.max(0, +$("#unitIn").value || 0);
@@ -279,7 +287,7 @@ function calcEMI() {
   $("#loanVal").textContent = inr(P); $("#rateVal").textContent = $("#rate").value + "%"; $("#tenureVal").textContent = $("#tenure").value + " years";
   tween($("#emiVal"), emi); $("#prinVal").textContent = inr(P); $("#intVal").textContent = inr(emi * n - P); $("#totVal").textContent = inr(emi * n);
 }
-["trees", "yield", "doz", "cost"].forEach((id) => $("#" + id).addEventListener("input", calcHapus));
+["guntha", "rateG", "stamp", "legal"].forEach((id) => $("#" + id).addEventListener("input", calcCost));
 ["unitIn", "unitFrom", "unitTo"].forEach((id) => $("#" + id).addEventListener("input", calcUnit));
 ["loan", "rate", "tenure"].forEach((id) => $("#" + id).addEventListener("input", calcEMI));
 
@@ -308,8 +316,9 @@ $("#faq").addEventListener("click", (e) => {
 $("#year").textContent = new Date().getFullYear();
 document.addEventListener("click", (e) => { if (e.target.closest("[data-book]")) openBooking(); });
 initHeader();
+initPropertyTransitions();
 wireLeadForm($("#leadForm"));
-calcHapus(); calcUnit(); calcEMI();
+calcCost(); calcUnit(); calcEMI();
 renderDestinations();
 loadSite();
 loadProperties().then(() => renderDestinations($("#districtTabs .active")?.dataset.d || ""));

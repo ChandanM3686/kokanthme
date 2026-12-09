@@ -127,6 +127,15 @@ api.get("/admin/stats", requireAdmin, wrap(async (_req, res) => {
     visits: enqs.filter((e) => e.kind === "visit").length,
     thisWeek: enqs.filter((e) => Date.parse(e.createdAt) > weekAgo).length,
     recent: enqs.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 6),
+    daily: Array.from({ length: 14 }, (_, i) => {
+      const d = new Date(Date.now() - (13 - i) * 864e5).toISOString().slice(0, 10);
+      return { d, n: enqs.filter((e) => (e.createdAt || "").slice(0, 10) === d).length };
+    }),
+    pipeline: ["new", "contacted", "visited", "closed"].map((k) => ({ k, n: enqs.filter((e) => e.status === k).length })),
+    byType: Object.entries(props.reduce((m, p) => ((m[p.type] = (m[p.type] || 0) + 1), m), {})).map(([k, n]) => ({ k, n })),
+    byDistrict: Object.entries(props.reduce((m, p) => ((m[p.district] = (m[p.district] || 0) + 1), m), {})).map(([k, n]) => ({ k, n })),
+    upcoming: enqs.filter((e) => e.kind === "visit" && e.date && e.date >= new Date().toISOString().slice(0, 10)).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5),
+    top: Object.values(enqs.reduce((m, e) => { if (e.propertyTitle) { m[e.propertyTitle] ??= { t: e.propertyTitle, n: 0 }; m[e.propertyTitle].n++; } return m; }, {})).sort((a, b) => b.n - a.n).slice(0, 5),
   });
 }));
 

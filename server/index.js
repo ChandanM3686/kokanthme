@@ -79,8 +79,15 @@ app.get("/property/:slug", async (req, res, next) => {
       .replaceAll("{{IMAGE}}", esc(abs))
       .replaceAll("{{URL}}", esc(`${origin(req)}/property/${p.slug}`))
       .replace("{{DATA}}", esc(JSON.stringify({ property: publicProperty(p), site: await siteSettings() })));
+    // Arriving from a card click: draw the full-screen photo in the very first frame so the
+    // expand animation on the previous page continues without a flash.
+    let vt = "";
+    if (req.cookies?.km_vt === p.slug && p.images?.[0]) {
+      res.clearCookie("km_vt", { path: "/" });
+      vt = `<div class="vt-overlay" id="vtOverlay" aria-hidden="true"><img src="${esc(p.images[0].src)}" alt=""><div class="vt-cap"><small>Koknat Me</small><h2>${esc(p.title)}</h2><p>${esc(p.place)}, ${esc(p.district)}</p></div></div>`;
+    }
     res.set("Cache-Control", "no-cache");
-    res.type("html").send(html);
+    res.type("html").send(html.replace("{{VT}}", vt));
   } catch (e) { next(e); }
 });
 

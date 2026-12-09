@@ -550,3 +550,17 @@ img { display: block; max-width: 100%; }
 @media (max-width: 680px) { .has-mobile-bar .wa-float { display: none; } }
 .round-btn.on { color: var(--laterite); border-color: var(--laterite); }
 .round-btn.on .ico path { fill: currentColor; }
+
+/* ---------- hero stats: keep the counter the same size as its unit ---------- */
+.hero-stats b .counter, .hero-stats .counter { display: inline; font-size: inherit; color: inherit; line-height: inherit; }
+.hero-stats b { display: block; line-height: 1.1; }
+
+/* ---------- property open transition (card photo expands into the detail page) ---------- */
+.vt-overlay { position: fixed; inset: 0; z-index: 300; overflow: hidden; background: #1a0f12; will-change: top, left, width, height, border-radius; }
+.vt-overlay img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vt-overlay::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 6, 4, 0.15) 40%, rgba(10, 6, 4, 0.75)); }
+.vt-cap { position: absolute; left: 6vw; right: 6vw; bottom: 9vh; z-index: 2; color: #fff; }
+.vt-cap small { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 0.75rem; color: var(--mango); }
+.vt-cap h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 5.5vw, 4.4rem); line-height: 1.05; margin-top: 8px; }
+.vt-cap p { color: #f0e2cf; margin-top: 8px; font-size: 1.05rem; }
+.vt-dim { position: fixed; inset: 0; z-index: 299; background: rgba(10, 6, 4, 0.55); opacity: 0; pointer-events: none; }

@@ -1,89 +1,91 @@
-/* ================= DEMO DATA (all names & figures are illustrative) ================= */
-const IMG = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=70`;
-const PHOTOS = [
-  "photo-1545324418-cc1a3fa10c00",
-  "photo-1600596542815-ffad4c1539a9",
-  "photo-1512917774080-9991f1c4c750",
-  "photo-1460317442991-0ec209397118",
-  "photo-1493809842364-78817add7ffb",
-  "photo-1502672260266-1c1ef2d93688",
-  "photo-1613490493576-7fde63acd811",
-  "photo-1570129477492-45c003edd2be",
-  "photo-1486406146926-c627a92ad1ab",
-  "photo-1600585154340-be6161a56a0c",
-  "photo-1580587771525-78b9dba3b914",
-  "photo-1564013799919-ab600027ffc6",
+/* ================= DEMO DATA (listings & figures are illustrative) ================= */
+const PHOTO = {
+  sunset: "photo-1507525428034-b723cf961d3e",
+  palms: "photo-1506953823976-52e1fdc0149a",
+  dusk: "photo-1473116763249-2faaef81ccda",
+  palmBeach: "photo-1468413253725-0d5181091126",
+  cottage: "photo-1499793983690-e29da59ef1c2",
+  woodResort: "photo-1566073771259-6a8506099945",
+  villa: "photo-1582268611958-ebfd161ef9cf",
+  land: "photo-1500382017468-9049fed747ef",
+  cliffs: "photo-1510414842594-a61c69b5ae57",
+  tropical: "photo-1520250497591-112f2f40a3f4",
+  whiteVilla: "photo-1613977257363-707ba9348227",
+  palmResort: "photo-1596178065887-1198b6148b2b",
+  wave: "photo-1559827260-dc66d52bef19",
+  greenCoast: "photo-1512343879784-a960bf40e7f2",
+};
+const IMG = (key, w = 900) => `https://images.unsplash.com/${PHOTO[key]}?auto=format&fit=crop&w=${w}&q=70`;
+
+// price in lakhs
+const properties = [
+  { id: 1, name: "Sagar Kinara Sea-View Plot", place: "Kashid", district: "Raigad", type: "Plot", size: "8 Guntha", price: 68, near: "350 m to Kashid beach", tags: ["NA Plot", "7/12 Clear", "Sea View"], story: "Wake up to the sound of the waves on Kashid's white sand.", img: "cliffs", feat: true },
+  { id: 2, name: "Aamrai Hapus Orchard", place: "Devgad", district: "Sindhudurg", type: "Orchard", size: "2 Acre · 180 trees", price: 85, near: "Bearing Devgad Hapus trees", tags: ["7/12 Clear", "Well & pump", "Caretaker"], story: "180 mango trees already fruiting. Your first harvest comes this April.", img: "land", feat: true },
+  { id: 3, name: "Kaularu Konkani Bungalow", place: "Dapoli", district: "Ratnagiri", type: "Bungalow", size: "3 BHK · 5 Guntha", price: 115, near: "2 km to Ladghar beach", tags: ["Mangalore tiles", "Angan & tulsi", "Ready"], story: "A tiled-roof home with an angan, a tulsi vrindavan and a jackfruit tree.", img: "cottage", feat: true },
+  { id: 4, name: "Mandwa Jetty Weekend Villa", place: "Alibag", district: "Raigad", type: "Bungalow", size: "4 BHK · Pool", price: 320, near: "10 min to Mandwa jetty", tags: ["Private pool", "Gated", "Ready"], story: "Ferry over on Friday evening, dinner by the pool by 8.", img: "whiteVilla", feat: true },
+  { id: 5, name: "Naral-Supari Bagh", place: "Diveagar", district: "Raigad", type: "Orchard", size: "20 Guntha", price: 42, near: "1 km to Diveagar beach", tags: ["Coconut & areca", "7/12 Clear"], story: "Coconut and supari palms, a stream along one side, and quiet all around.", img: "palmBeach" },
+  { id: 6, name: "Ganpatipule Homestay Land", place: "Ganpatipule", district: "Ratnagiri", type: "Homestay", size: "15 Guntha", price: 55, near: "1.2 km to Ganpati temple", tags: ["NA Plot", "Road touch", "Tourist belt"], story: "Pilgrims and tourists come all year. A ready spot for a 6-room homestay.", img: "greenCoast", feat: true },
+  { id: 7, name: "Tarkarli Beach Cottages", place: "Malvan", district: "Sindhudurg", type: "Homestay", size: "4 cottages · 12 Guntha", price: 160, near: "Scuba & backwater belt", tags: ["Running business", "NA", "CRZ checked"], story: "A working homestay with regular guests and Malvani cooking on site.", img: "woodResort" },
+  { id: 8, name: "Laal Maati Starter Plot", place: "Guhagar", district: "Ratnagiri", type: "Plot", size: "5 Guntha", price: 18, near: "3 km to Guhagar beach", tags: ["NA Plot", "7/12 Clear", "EMI option"], story: "Red-soil land on a quiet hill. The easy first step into the Konkan.", img: "palms" },
+  { id: 9, name: "Janjira Fort-View Plot", place: "Murud", district: "Raigad", type: "Plot", size: "6 Guntha", price: 36, near: "View of Murud-Janjira fort", tags: ["NA Plot", "Sea View"], story: "Watch the sun set behind the 350-year-old island fort.", img: "dusk" },
+  { id: 10, name: "Vengurla Kaju Bagh", place: "Vengurla", district: "Sindhudurg", type: "Orchard", size: "3 Acre", price: 62, near: "Cashew & kokum trees", tags: ["Bearing trees", "7/12 Clear"], story: "Cashew trees in full bearing, with kokum along the boundary.", img: "sunset" },
+  { id: 11, name: "Shrivardhan Wada-Style Home", place: "Shrivardhan", district: "Raigad", type: "Bungalow", size: "2 BHK · 4 Guntha", price: 78, near: "800 m to Shrivardhan beach", tags: ["Heritage style", "Well", "Ready"], story: "A Peshwa-town home with a laterite wall, courtyard and old well.", img: "palmResort" },
+  { id: 12, name: "Sawantwadi Farmhouse", place: "Sawantwadi", district: "Sindhudurg", type: "Farmhouse", size: "1 Acre · 2 BHK", price: 72, near: "Near Sawantwadi station", tags: ["Farm + house", "Borewell", "Fenced"], story: "Grow your own vegetables, close to the lake town known for wooden toys.", img: "tropical" },
 ];
 
-const projects = [
-  { id: 1, name: "Skyline Residences", loc: "Andheri West", dev: "Aurora Builders", bhk: [2, 3], min: 2.1, max: 3.8, area: "750 – 1,250", status: "Under Construction", poss: "Dec 2027", img: 0, tag: "Hot Selling", exclusive: true },
-  { id: 2, name: "Lakeview Heights", loc: "Powai", dev: "Meridian Realty", bhk: [1, 2, 3], min: 1.4, max: 3.2, area: "480 – 1,150", status: "Ready to Move", poss: "Ready", img: 1, tag: "Lake Facing", exclusive: true },
-  { id: 3, name: "Green Arc Towers", loc: "Thane West", dev: "Verdant Homes", bhk: [1, 2], min: 0.72, max: 1.35, area: "420 – 720", status: "New Launch", poss: "Jun 2029", img: 2, tag: "New Launch", exclusive: true },
-  { id: 4, name: "Oceanic One", loc: "Worli", dev: "Bluewave Developers", bhk: [3, 4], min: 7.5, max: 14, area: "1,600 – 3,100", status: "Under Construction", poss: "Mar 2028", img: 6, tag: "Sea View", exclusive: true },
-  { id: 5, name: "Harbour Crest", loc: "Chembur", dev: "Aurora Builders", bhk: [2, 3], min: 1.65, max: 2.9, area: "690 – 1,080", status: "Ready to Move", poss: "Ready", img: 3, tag: "OC Received" },
-  { id: 6, name: "Palm Grove Enclave", loc: "Kharghar", dev: "Verdant Homes", bhk: [1, 2, 3], min: 0.58, max: 1.45, area: "410 – 980", status: "Under Construction", poss: "Sep 2027", img: 4, tag: "Near Metro" },
-  { id: 7, name: "The Metropolitan", loc: "Bandra West", dev: "Crown Estates", bhk: [3, 4], min: 9.2, max: 18.5, area: "1,800 – 3,600", status: "New Launch", poss: "Dec 2029", img: 9, tag: "Ultra Luxury", exclusive: true },
-  { id: 8, name: "Sunrise Avenue", loc: "Kandivali East", dev: "Meridian Realty", bhk: [1, 2], min: 0.95, max: 1.75, area: "450 – 760", status: "Under Construction", poss: "Mar 2028", img: 5, tag: "Best Value" },
-  { id: 9, name: "Riverside Park", loc: "Panvel", dev: "Nova Infra", bhk: [1, 2], min: 0.45, max: 0.89, area: "390 – 690", status: "New Launch", poss: "Dec 2029", img: 7, tag: "Near Airport" },
-  { id: 10, name: "Central Square", loc: "Lower Parel", dev: "Crown Estates", bhk: [2, 3, 4], min: 4.8, max: 9.6, area: "980 – 2,200", status: "Ready to Move", poss: "Ready", img: 8, tag: "Premium" },
-  { id: 11, name: "Hilltop Gardens", loc: "Mulund West", dev: "Nova Infra", bhk: [2, 3], min: 1.55, max: 2.6, area: "720 – 1,050", status: "Under Construction", poss: "Jun 2028", img: 10, tag: "Hill View" },
-  { id: 12, name: "Azure Bay", loc: "Goregaon East", dev: "Bluewave Developers", bhk: [1, 2, 3], min: 1.2, max: 2.75, area: "460 – 1,020", status: "Ready to Move", poss: "Ready", img: 11, tag: "Possession Now" },
+const destinations = [
+  { name: "Alibag", mr: "अलिबाग", district: "Raigad", known: "Weekend homes, Mandwa ferry, Kolaba fort", rate: "₹6.5 L", time: "~2 hr", img: "whiteVilla" },
+  { name: "Kashid", mr: "काशीद", district: "Raigad", known: "White sand beach and casuarina groves", rate: "₹4.2 L", time: "~3 hr", img: "cliffs" },
+  { name: "Murud", mr: "मुरुड", district: "Raigad", known: "Murud-Janjira sea fort", rate: "₹2.8 L", time: "~3.5 hr", img: "dusk" },
+  { name: "Shrivardhan", mr: "श्रीवर्धन", district: "Raigad", known: "Peshwa town, Harihareshwar temple", rate: "₹2.4 L", time: "~4 hr", img: "palmResort" },
+  { name: "Diveagar", mr: "दिवेआगर", district: "Raigad", known: "Supari baghs and quiet beaches", rate: "₹2.2 L", time: "~4 hr", img: "palmBeach" },
+  { name: "Dapoli", mr: "दापोली", district: "Ratnagiri", known: "Cool hill air by the sea, Murud & Ladghar beaches", rate: "₹2.6 L", time: "~5 hr", img: "cottage" },
+  { name: "Guhagar", mr: "गुहागर", district: "Ratnagiri", known: "Long clean beach, Vyadeshwar temple", rate: "₹1.8 L", time: "~6 hr", img: "palms" },
+  { name: "Ganpatipule", mr: "गणपतीपुळे", district: "Ratnagiri", known: "Swayambhu Ganpati temple on the beach", rate: "₹2.0 L", time: "~7 hr", img: "greenCoast" },
+  { name: "Ratnagiri", mr: "रत्नागिरी", district: "Ratnagiri", known: "Home of Hapus, Bhatye beach, Thibaw palace", rate: "₹2.3 L", time: "~7 hr", img: "sunset" },
+  { name: "Devgad", mr: "देवगड", district: "Sindhudurg", known: "Devgad Hapus orchards and a windmill coast", rate: "₹1.4 L", time: "~9 hr", img: "land" },
+  { name: "Malvan", mr: "मालवण", district: "Sindhudurg", known: "Sindhudurg fort, Tarkarli scuba, Malvani food", rate: "₹2.4 L", time: "~9.5 hr", img: "woodResort" },
+  { name: "Vengurla", mr: "वेंगुर्ला", district: "Sindhudurg", known: "Cashew orchards, lighthouse, Sagareshwar beach", rate: "₹1.6 L", time: "~10 hr", img: "wave" },
 ];
 
-const localities = [
-  { name: "Andheri West", psf: "28.9K", growth: 8.2, count: 64, img: 8 },
-  { name: "Powai", psf: "24.6K", growth: 7.1, count: 41, img: 1 },
-  { name: "Thane West", psf: "15.3K", growth: 11.4, count: 118, img: 2 },
-  { name: "Chembur", psf: "22.1K", growth: 9.0, count: 52, img: 3 },
-  { name: "Worli", psf: "52.4K", growth: 6.3, count: 29, img: 6 },
-  { name: "Kharghar", psf: "11.8K", growth: 12.7, count: 87, img: 4 },
-  { name: "Bandra West", psf: "61.0K", growth: 5.4, count: 23, img: 9 },
-  { name: "Panvel", psf: "8.4K", growth: 14.9, count: 96, img: 7 },
-];
-
-const developers = [
-  { name: "Aurora Builders", n: 42, c: "#c8532e" },
-  { name: "Meridian Realty", n: 35, c: "#0e4d34" },
-  { name: "Verdant Homes", n: 58, c: "#12a36b" },
-  { name: "Bluewave Developers", n: 21, c: "#2563eb" },
-  { name: "Crown Estates", n: 17, c: "#b45309" },
-  { name: "Nova Infra", n: 30, c: "#7c3aed" },
-];
-
+// demo: lakh per guntha
+const trendTowns = ["Alibag", "Kashid", "Murud", "Diveagar", "Dapoli", "Ganpatipule", "Devgad", "Malvan"];
 const trends = {
-  2024: [26.1, 21.8, 13.2, 19.4, 47.5, 10.1, 56.2, 7.0],
-  2025: [27.4, 23.0, 14.1, 20.6, 49.6, 10.9, 58.3, 7.6],
-  2026: [28.9, 24.6, 15.3, 22.1, 52.4, 11.8, 61.0, 8.4],
+  2024: [5.4, 3.4, 2.3, 1.8, 2.1, 1.6, 1.1, 1.9],
+  2025: [5.9, 3.8, 2.5, 2.0, 2.3, 1.8, 1.2, 2.1],
+  2026: [6.5, 4.2, 2.8, 2.2, 2.6, 2.0, 1.4, 2.4],
 };
 
 const testimonials = [
-  { q: "Booked our first 2 BHK in Thane within two weeks. The advisor shortlisted exactly what fit our budget and handled the loan paperwork too.", n: "Riya & Arjun", r: "Bought in Thane West", c: "#c8532e" },
-  { q: "Zero brokerage really meant zero. Site visits were arranged with pick-up and the price comparison tool saved us lakhs.", n: "Sameer K.", r: "Bought in Powai", c: "#0e4d34" },
-  { q: "As an NRI I couldn't visit often. Video walkthroughs and transparent RERA details made the whole process stress-free.", n: "Neha P.", r: "Bought in Andheri West", c: "#12a36b" },
+  { q: "My aaji grew up in a village near Dapoli. Last summer we bought a kaularu house there, and now she spends every monsoon back home.", n: "Sneha D.", r: "Thane → Dapoli", c: "#c8532e" },
+  { q: "The plot came with a clear 7/12, NA order and CRZ check. They handled the mojni and ferfar while I was in Pune.", n: "Rohan S.", r: "Pune → Guhagar", c: "#0e4d34" },
+  { q: "We came for a site visit and stayed for the Malvani fish thali. Now we own a small orchard in Devgad with 60 Hapus trees.", n: "The Parab family", r: "Dubai → Devgad", c: "#1b6f7a" },
+  { q: "Ferry from Gateway, a short drive, and we're at our Alibag plot. Our kids now ask to go to 'the gaon' every weekend.", n: "Amit & Pooja K.", r: "Mumbai → Alibag", c: "#f4a51c" },
 ];
 
 const faqs = [
-  ["Is there any brokerage charged on new projects?", "No. For all new projects listed on Koknat Me, you pay zero brokerage. We are compensated by developers."],
-  ["Are all projects RERA registered?", "Yes, every new project displays its MahaRERA registration number and we verify it before listing."],
-  ["Which are the best areas to buy in Mumbai under ₹1 Cr?", "Thane, Kharghar, Panvel, Mira Road and parts of Kandivali East offer good options under ₹1 Cr with upcoming metro connectivity."],
-  ["Can you help me get a home loan?", "Yes. Our loan desk compares offers from 30+ banks and NBFCs and helps with documentation at no extra cost."],
-  ["Do you offer free site visits?", "Absolutely. Book a slot and we'll arrange complimentary pick-up and drop within the Mumbai Metropolitan Region."],
+  ["Can I buy land in the Konkan if I am not a farmer?", "Anyone can buy an NA (non-agricultural) plot. Agricultural land in Maharashtra is generally reserved for agriculturists, so we check your eligibility and suggest NA or converted plots where needed."],
+  ["What is CRZ and why does it matter on the coast?", "CRZ (Coastal Regulation Zone) rules limit how close to the high-tide line you can build. We check the CRZ status of every coastal plot before listing it."],
+  ["What is a 7/12 utara?", "It is the land record extract from the revenue department showing the owner, area and land use. We verify it along with the 8A, ferfar entries and a 30-year title search."],
+  ["Who looks after my land when I'm in Mumbai or abroad?", "We arrange local caretakers, fencing, orchard upkeep and homestay management with trusted people from the same village."],
+  ["When is the best time for a site visit?", "October to May is easiest for travel. The monsoon (June–September) is when the Konkan is greenest, and some village roads are slower then."],
 ];
 
 /* ================= HELPERS ================= */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const cr = (v) => (v >= 1 ? `₹${+v.toFixed(2)} Cr` : `₹${Math.round(v * 100)} L`);
+const money = (l) => (l >= 100 ? `₹${+(l / 100).toFixed(2)} Cr` : `₹${l} L`);
 const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
-const imgTag = (i, alt) => `<img src="${IMG(PHOTOS[i % PHOTOS.length])}" alt="${alt}" loading="lazy" onerror="this.style.display='none'">`;
-const favs = new Set(JSON.parse(localStorage.getItem("nv_favs") || "[]"));
+const imgTag = (key, alt, w) => `<img src="${IMG(key, w)}" alt="${alt}" loading="lazy" onerror="this.style.display='none'">`;
+const favs = new Set(JSON.parse(localStorage.getItem("km_favs") || "[]"));
+const typeLabel = { Plot: "🌊 Plot", Orchard: "🥭 Orchard", Bungalow: "🏡 Home", Homestay: "🛖 Homestay", Farmhouse: "🌴 Farmhouse" };
 
 function toast(msg) {
   const t = $("#toast");
   t.textContent = msg;
   t.classList.add("show");
   clearTimeout(t._t);
-  t._t = setTimeout(() => t.classList.remove("show"), 2600);
+  t._t = setTimeout(() => t.classList.remove("show"), 2800);
 }
 
 /* ================= HEADER ================= */
@@ -99,28 +101,26 @@ $("#hamburger").onclick = () => {
 $$("#nav a").forEach((a) => a.addEventListener("click", () => {
   $("#nav").classList.remove("open");
   $("#hamburger").classList.remove("open");
+  if (a.dataset.typeLink) { resetState(); state.type = a.dataset.typeLink; syncControls(); renderProperties(); }
 }));
-$("#cityBtn").onclick = () => toast("📍 More cities coming soon — Pune, Bangalore, Dubai");
 
 /* Typing effect */
 (function typing() {
-  const words = ["Dream Home", "2 BHK Flat", "Sea-View Home", "Investment", "Perfect Address"];
+  const words = ["Konkan coast", "Hapus orchard", "sea-view plot", "kaularu home", "village dream"];
   let w = 0, c = words[0].length, del = true;
   const el = $("#typeWord");
   setInterval(() => {
-    const word = words[w];
-    el.textContent = word.slice(0, c);
+    el.textContent = words[w].slice(0, Math.max(c, 0)) || " ";
     if (del) { c--; if (c < 0) { del = false; w = (w + 1) % words.length; c = 0; } }
-    else { c++; if (c > words[w].length + 8) del = true; }
-  }, 90);
+    else { c++; if (c > words[w].length + 10) del = true; }
+  }, 85);
 })();
 
 /* Counters */
 const counterObs = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (!e.isIntersecting) return;
-    const el = e.target, target = +el.dataset.target;
-    const start = performance.now();
+    const el = e.target, target = +el.dataset.target, start = performance.now();
     const step = (t) => {
       const p = Math.min((t - start) / 1600, 1);
       el.textContent = Math.floor(target * (1 - Math.pow(1 - p, 3))).toLocaleString("en-IN");
@@ -133,128 +133,113 @@ const counterObs = new IntersectionObserver((entries) => {
 $$(".counter").forEach((c) => counterObs.observe(c));
 
 /* ================= FILTER STATE ================= */
-const state = { bhk: "", status: "", budget: "", sort: "", q: "" };
+const state = { type: "", district: "", budget: "", sort: "", q: "" };
+const resetState = () => Object.keys(state).forEach((k) => (state[k] = ""));
 
 function filtered() {
-  let list = projects.filter((p) => {
-    if (state.bhk) {
-      const b = +state.bhk;
-      if (b === 4 ? !p.bhk.some((x) => x >= 4) : !p.bhk.includes(b)) return false;
-    }
-    if (state.status && p.status !== state.status) return false;
+  const list = properties.filter((p) => {
+    if (state.type && p.type !== state.type) return false;
+    if (state.district && p.district !== state.district) return false;
     if (state.budget) {
       const [lo, hi] = state.budget.split("-").map(Number);
-      if (p.max < lo || p.min > hi) return false;
+      if (p.price < lo || p.price > hi) return false;
     }
     if (state.q) {
       const q = state.q.toLowerCase();
-      if (![p.name, p.loc, p.dev].some((s) => s.toLowerCase().includes(q))) return false;
+      if (![p.name, p.place, p.district, p.type].some((s) => s.toLowerCase().includes(q))) return false;
     }
     return true;
   });
-  if (state.sort === "low") list.sort((a, b) => a.min - b.min);
-  if (state.sort === "high") list.sort((a, b) => b.min - a.min);
+  if (state.sort === "low") list.sort((a, b) => a.price - b.price);
+  if (state.sort === "high") list.sort((a, b) => b.price - a.price);
   return list;
 }
 
 function cardHTML(p) {
-  const statusCls = p.status === "Ready to Move" ? "green" : p.status === "New Launch" ? "gold" : "navy";
+  const okTags = ["7/12 Clear", "NA Plot", "NA", "CRZ checked", "Ready"];
   return `
-  <article class="card" data-id="${p.id}">
+  <article class="card">
     <div class="card-img">
       ${imgTag(p.img, p.name)}
-      <div class="badges"><span class="badge">${p.tag}</span><span class="badge ${statusCls}">${p.status}</span></div>
+      <div class="badges"><span class="badge ${p.district === "Raigad" ? "sea" : p.district === "Ratnagiri" ? "" : "navy"}">${p.district}</span></div>
       <button class="fav ${favs.has(p.id) ? "on" : ""}" data-fav="${p.id}" aria-label="Shortlist">${favs.has(p.id) ? "♥" : "♡"}</button>
-      <span class="rera">RERA: P5180000${String(p.id).padStart(4, "0")}</span>
+      <span class="near">📍 ${p.near}</span>
     </div>
     <div class="card-body">
+      <span class="type">${typeLabel[p.type]}</span>
       <h3>${p.name}</h3>
-      <div class="loc">📍 ${p.loc}, Mumbai</div>
-      <div class="dev">by <b>${p.dev}</b></div>
-      <div class="config">${p.bhk.map((b) => `<span>${b} BHK</span>`).join("")}</div>
+      <div class="loc">${p.place}, ${p.district}</div>
+      <p class="story">“${p.story}”</p>
+      <div class="config">${p.tags.map((t) => `<span class="${okTags.includes(t) ? "ok" : ""}">${okTags.includes(t) ? "✔ " : ""}${t}</span>`).join("")}</div>
       <div class="card-meta">
-        <div>Carpet Area<b>${p.area} sq.ft</b></div>
-        <div>Possession<b>${p.poss}</b></div>
+        <div>Area<b>${p.size}</b></div>
+        <div>Papers<b>Verified ✔</b></div>
       </div>
       <div class="card-foot">
-        <div class="price">${cr(p.min)} – ${cr(p.max)}<small>All inclusive*</small></div>
+        <div class="price">${money(p.price)}<small>Negotiable</small></div>
         <button class="btn btn-primary" data-open="${p.id}">View Details</button>
       </div>
     </div>
   </article>`;
 }
 
-function renderProjects() {
+function renderProperties() {
   const list = filtered();
   $("#projectGrid").innerHTML = list.map(cardHTML).join("");
   $("#emptyState").hidden = list.length > 0;
   const parts = [];
   if (state.q) parts.push(`"${state.q}"`);
-  if (state.bhk) parts.push(`${state.bhk}${state.bhk === "4" ? "+" : ""} BHK`);
-  if (state.status) parts.push(state.status);
-  $("#resultCount").textContent = `${list.length} project${list.length !== 1 ? "s" : ""} found${parts.length ? " · " + parts.join(" · ") : ""}`;
+  if (state.type) parts.push(typeLabel[state.type]);
+  if (state.district) parts.push(state.district);
+  $("#resultCount").textContent = `${list.length} propert${list.length !== 1 ? "ies" : "y"} found${parts.length ? " · " + parts.join(" · ") : ""}`;
 }
 
 function syncControls() {
-  $$("#bhkFilter .pill").forEach((b) => b.classList.toggle("active", b.dataset.bhk === state.bhk));
-  $("#statusFilter").value = state.status;
+  $$("#typeFilter .pill").forEach((b) => b.classList.toggle("active", b.dataset.type === state.type));
+  $$("#searchTabs button").forEach((b) => b.classList.toggle("active", b.dataset.type === state.type));
+  $("#districtFilter").value = state.district;
   $("#budgetFilter").value = state.budget;
   $("#sortFilter").value = state.sort;
 }
 
 function applyAndScroll() {
   syncControls();
-  renderProjects();
-  $("#projects").scrollIntoView({ behavior: "smooth" });
+  renderProperties();
+  $("#properties").scrollIntoView({ behavior: "smooth" });
 }
 
-$("#bhkFilter").addEventListener("click", (e) => {
+$("#typeFilter").addEventListener("click", (e) => {
   const b = e.target.closest(".pill");
   if (!b) return;
-  state.bhk = b.dataset.bhk;
-  syncControls(); renderProjects();
+  state.type = b.dataset.type;
+  syncControls(); renderProperties();
 });
-$("#statusFilter").onchange = (e) => { state.status = e.target.value; renderProjects(); };
-$("#budgetFilter").onchange = (e) => { state.budget = e.target.value; renderProjects(); };
-$("#sortFilter").onchange = (e) => { state.sort = e.target.value; renderProjects(); };
-$("#clearFilters").onclick = () => {
-  Object.keys(state).forEach((k) => (state[k] = ""));
-  $("#heroSearch").value = "";
-  syncControls(); renderProjects();
-};
+$("#districtFilter").onchange = (e) => { state.district = e.target.value; renderProperties(); };
+$("#budgetFilter").onchange = (e) => { state.budget = e.target.value; renderProperties(); };
+$("#sortFilter").onchange = (e) => { state.sort = e.target.value; renderProperties(); };
+const clearAll = () => { resetState(); $("#heroSearch").value = ""; syncControls(); renderProperties(); };
+$("#clearFilters").onclick = clearAll;
+$("#resetEmpty").onclick = clearAll;
 
 /* Category shortcuts */
-$$(".cat[data-filter-status], .cat[data-filter-budget]").forEach((c) =>
-  c.addEventListener("click", (e) => {
-    e.preventDefault();
-    Object.keys(state).forEach((k) => (state[k] = ""));
-    state.status = c.dataset.filterStatus || "";
-    state.budget = c.dataset.filterBudget || "";
-    applyAndScroll();
-  })
-);
+$$(".cat").forEach((c) => c.addEventListener("click", (e) => {
+  if (c.dataset.tool) { openTool(c.dataset.tool); return; }
+  e.preventDefault();
+  resetState();
+  state.type = c.dataset.type || "";
+  applyAndScroll();
+}));
 
 /* ================= HERO SEARCH ================= */
 $("#searchTabs").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  $$("#searchTabs button").forEach((x) => x.classList.remove("active"));
-  b.classList.add("active");
-  const ph = {
-    buy: "Search locality, project or developer e.g. Powai, Thane...",
-    rent: "Search flats for rent e.g. 2 BHK in Andheri...",
-    projects: "Search new launches e.g. Green Arc Towers...",
-    commercial: "Search offices & shops e.g. Lower Parel...",
-    plots: "Search plots e.g. Panvel, Karjat...",
-  };
-  $("#heroSearch").placeholder = ph[b.dataset.tab];
+  state.type = b.dataset.type;
+  $$("#searchTabs button").forEach((x) => x.classList.toggle("active", x === b));
 });
 
-const suggestPool = [
-  ...new Set(projects.map((p) => p.loc)),
-].map((l) => ({ label: l, type: "Locality" }))
-  .concat(projects.map((p) => ({ label: p.name, type: "Project" })))
-  .concat(developers.map((d) => ({ label: d.name, type: "Developer" })));
+const suggestPool = destinations.map((d) => ({ label: d.name, type: d.district }))
+  .concat(properties.map((p) => ({ label: p.name, type: p.place })));
 
 $("#heroSearch").addEventListener("input", (e) => {
   const q = e.target.value.trim().toLowerCase();
@@ -266,8 +251,10 @@ $("#heroSearch").addEventListener("input", (e) => {
 $("#suggestions").addEventListener("click", (e) => {
   const li = e.target.closest("li");
   if (!li) return;
-  $("#heroSearch").value = li.dataset.v;
+  const p = properties.find((x) => x.name === li.dataset.v);
   $("#suggestions").innerHTML = "";
+  if (p) { openProject(p.id); return; }
+  $("#heroSearch").value = li.dataset.v;
   doHeroSearch();
 });
 document.addEventListener("click", (e) => {
@@ -275,10 +262,12 @@ document.addEventListener("click", (e) => {
 });
 
 function doHeroSearch() {
+  const type = state.type;
+  resetState();
+  state.type = type;
   state.q = $("#heroSearch").value.trim();
-  state.bhk = $("#heroBhk").value;
+  state.district = $("#heroDistrict").value;
   state.budget = $("#heroBudget").value;
-  state.status = "";
   $("#suggestions").innerHTML = "";
   applyAndScroll();
 }
@@ -294,9 +283,9 @@ document.addEventListener("click", (e) => {
   if (fav) {
     const id = +fav.dataset.fav;
     favs.has(id) ? favs.delete(id) : favs.add(id);
-    localStorage.setItem("nv_favs", JSON.stringify([...favs]));
+    localStorage.setItem("km_favs", JSON.stringify([...favs]));
     $$(`[data-fav="${id}"]`).forEach((f) => { f.classList.toggle("on", favs.has(id)); f.textContent = favs.has(id) ? "♥" : "♡"; });
-    toast(favs.has(id) ? "❤️ Added to shortlist" : "Removed from shortlist");
+    toast(favs.has(id) ? "❤️ Added to your shortlist" : "Removed from shortlist");
     return;
   }
   const open = e.target.closest("[data-open]");
@@ -316,59 +305,67 @@ $("#modalClose").onclick = closeModal;
 $("#modal").addEventListener("click", (e) => e.target.id === "modal" && closeModal());
 document.addEventListener("keydown", (e) => e.key === "Escape" && closeModal());
 
+const nearby = {
+  Plot: ["Beach nearby", "Road access", "Electricity line", "Water source", "Village nearby", "Fencing option"],
+  Orchard: ["Bearing trees", "Well / pump", "Caretaker hut", "Drip irrigation", "Road access", "Harvest support"],
+  Bungalow: ["Angan / garden", "Parking", "Well water", "Caretaker", "Beach nearby", "Temple nearby"],
+  Homestay: ["Tourist belt", "Road touch", "NA permission", "Beach nearby", "Local staff", "Booking support"],
+  Farmhouse: ["Farm land", "Borewell", "Fenced", "Station nearby", "Caretaker", "Vegetable plots"],
+};
+
 function openProject(id) {
-  const p = projects.find((x) => x.id === id);
-  const amen = ["Swimming Pool", "Clubhouse", "Gymnasium", "Kids Play Area", "24x7 Security", "Jogging Track", "Power Backup", "EV Charging"];
+  const p = properties.find((x) => x.id === id);
   openModal(`
-    <div class="m-hero">${imgTag(p.img, p.name)}</div>
+    <div class="m-hero">${imgTag(p.img, p.name, 1400)}</div>
     <div class="m-body">
       <div>
-        <span class="badge">${p.tag}</span>
+        <span class="badge">${typeLabel[p.type]}</span>
         <h2>${p.name}</h2>
-        <div class="muted">📍 ${p.loc}, Mumbai · by ${p.dev}</div>
+        <div class="muted">📍 ${p.place}, ${p.district} · ${p.near}</div>
+        <p class="m-story">“${p.story}”</p>
         <div class="m-specs">
-          <div>Price Range<b>${cr(p.min)} – ${cr(p.max)}</b></div>
-          <div>Configuration<b>${p.bhk.map((b) => b + " BHK").join(", ")}</b></div>
-          <div>Carpet Area<b>${p.area} sq.ft</b></div>
-          <div>Possession<b>${p.poss}</b></div>
-          <div>Status<b>${p.status}</b></div>
-          <div>RERA No.<b>P5180000${String(p.id).padStart(4, "0")}</b></div>
+          <div>Price<b>${money(p.price)}</b></div>
+          <div>Area<b>${p.size}</b></div>
+          <div>7/12 &amp; 8A<b>Verified ✔</b></div>
+          <div>Title search<b>30 years ✔</b></div>
         </div>
-        <h4>Amenities</h4>
-        <div class="amen">${amen.map((a) => `<span>✔ ${a}</span>`).join("")}</div>
+        <h4>What you get</h4>
+        <div class="amen">${nearby[p.type].concat(p.tags).map((a) => `<span>✔ ${a}</span>`).join("")}</div>
       </div>
-      <form class="m-form" onsubmit="event.preventDefault(); closeModal(); toast('✅ Site visit request received! We will call you shortly.');">
+      <form class="m-form" id="visitForm">
         <h4>Book a Free Site Visit</h4>
         <input placeholder="Your Name" required />
         <input placeholder="Mobile Number" type="tel" pattern="[0-9]{10}" title="10 digit mobile number" required />
         <input type="date" required />
         <button class="btn btn-primary btn-block">Schedule Visit</button>
-        <button type="button" class="btn btn-outline btn-block" onclick="toast('📄 Brochure sent to your WhatsApp (demo)')">Download Brochure</button>
+        <button type="button" class="btn btn-outline btn-block" id="brochureBtn">Get 7/12 &amp; Map on WhatsApp</button>
       </form>
     </div>`);
+  $("#visitForm").onsubmit = (e) => { e.preventDefault(); closeModal(); toast("✅ Site visit booked! Our team will call you to plan the trip."); };
+  $("#brochureBtn").onclick = () => toast("📄 Papers and location will be shared on WhatsApp (demo)");
 }
 
-$("#loginBtn").onclick = () =>
+$("#loginBtn").onclick = () => {
   openModal(`
   <div class="login-box">
-    <div class="logo" style="justify-content:center"><span class="logo-mark"><img src="logo.svg" alt="Koknat Me logo"></span><span class="logo-text">KOKNAT <b>ME</b><small>Real Estate &amp; Plots</small></span></div>
+    <div class="logo" style="justify-content:center"><span class="logo-mark"><img src="logo.svg" alt=""></span><span class="logo-text">KOKNAT <b>ME</b><small>Real Estate &amp; Plots</small></span></div>
     <h3 style="margin-top:16px">Login / Sign up</h3>
-    <p class="muted">Save shortlists and get price alerts</p>
+    <p class="muted">Save your shortlist and get new Konkan plots first</p>
     <input type="tel" placeholder="Enter mobile number" />
-    <button class="btn btn-primary btn-block" onclick="closeModal(); toast('🔐 OTP sent (demo)')">Continue with OTP</button>
+    <button class="btn btn-primary btn-block" id="otpBtn">Continue with OTP</button>
   </div>`);
+  $("#otpBtn").onclick = () => { closeModal(); toast("🔐 OTP sent (demo)"); };
+};
 
 /* ================= FEATURED SLIDER ================= */
-$("#featuredTrack").innerHTML = projects
-  .filter((p) => p.exclusive)
-  .map((p) => `
+$("#featuredTrack").innerHTML = properties.filter((p) => p.feat).map((p) => `
   <div class="feat" data-open="${p.id}">
     ${imgTag(p.img, p.name)}
-    <span class="badge">★ Exclusive</span>
+    <span class="badge gold">★ ${p.place}</span>
     <div class="feat-info">
       <h3>${p.name}</h3>
-      <div>📍 ${p.loc} · ${p.bhk.map((b) => b + " BHK").join(", ")}</div>
-      <div class="price">${cr(p.min)} onwards</div>
+      <div class="story">${p.story}</div>
+      <div class="price">${money(p.price)} · ${p.size}</div>
     </div>
   </div>`).join("");
 const track = $("#featuredTrack");
@@ -381,111 +378,113 @@ setInterval(() => {
   atEnd ? track.scrollTo({ left: 0 }) : track.scrollBy({ left: slideBy() });
 }, 4500);
 
-/* ================= LOCALITIES & DEVELOPERS ================= */
-$("#localityGrid").innerHTML = localities.map((l) => `
-  <div class="loc-card reveal" data-loc="${l.name}">
-    ${imgTag(l.img, l.name)}
-    <div class="info">
-      <h4>${l.name}</h4>
-      <div class="row"><span>₹${l.psf}/sq.ft</span><span class="up">▲ ${l.growth}%</span></div>
-      <div class="row"><span>${l.count} New Projects</span><span>Explore →</span></div>
-    </div>
-  </div>`).join("");
-$$(".loc-card").forEach((c) => c.addEventListener("click", () => {
+/* ================= DESTINATIONS ================= */
+function renderDestinations(d = "") {
+  $("#localityGrid").innerHTML = destinations.filter((x) => !d || x.district === d).map((l) => `
+    <div class="loc-card" data-loc="${l.name}">
+      ${imgTag(l.img, l.name, 600)}
+      <span class="badge dist ${l.district === "Raigad" ? "sea" : l.district === "Ratnagiri" ? "" : "navy"}">${l.district}</span>
+      <div class="info">
+        <h4>${l.name}<span class="mr">${l.mr}</span></h4>
+        <div class="known">${l.known}</div>
+        <div class="row"><span><b>${l.rate}</b>/guntha</span><span>🚗 ${l.time} from Mumbai</span></div>
+      </div>
+    </div>`).join("");
+}
+$("#localityGrid").addEventListener("click", (e) => {
+  const c = e.target.closest(".loc-card");
+  if (!c) return;
   $("#heroSearch").value = c.dataset.loc;
+  state.type = "";
   doHeroSearch();
-}));
-
-$("#devGrid").innerHTML = developers.map((d) => `
-  <div class="dev-card reveal" data-dev="${d.name}">
-    <div class="dev-logo" style="background:${d.c}">${d.name.split(" ").map((w) => w[0]).join("")}</div>
-    <h5>${d.name}</h5>
-    <span>${d.n} Projects</span>
-  </div>`).join("");
-$$(".dev-card").forEach((c) => c.addEventListener("click", () => {
-  $("#heroSearch").value = c.dataset.dev;
-  doHeroSearch();
-}));
+});
+$("#districtTabs").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  $$("#districtTabs button").forEach((x) => x.classList.toggle("active", x === b));
+  renderDestinations(b.dataset.d);
+});
 
 /* ================= PRICE TRENDS ================= */
 function renderChart(year) {
-  const data = trends[year];
-  const max = 65;
+  const data = trends[year], max = 7.5;
   $("#chart").innerHTML = data.map((v, i) => `
     <div class="bar">
-      <span class="val">₹${v}K</span>
+      <span class="val">₹${v}L</span>
       <div class="fill" style="height:0"></div>
-      <span class="lbl">${localities[i].name.replace(" West", " W").replace(" East", " E")}</span>
+      <span class="lbl">${trendTowns[i]}</span>
     </div>`).join("");
-  requestAnimationFrame(() => {
-    $$("#chart .fill").forEach((f, i) => (f.style.height = (data[i] / max) * 78 + "%"));
-  });
-  const avg = data.reduce((a, b) => a + b, 0) / data.length;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $$("#chart .fill").forEach((f, i) => (f.style.height = (data[i] / max) * 80 + "%"));
+  }));
+  const avg = (arr) => arr.reduce((a, b) => a + b, 0) / arr.length;
   const prev = trends[year - 1];
-  const yoy = prev ? ((avg / (prev.reduce((a, b) => a + b, 0) / prev.length)) - 1) * 100 : 5.8;
-  $("#avgPrice").textContent = `₹${(avg * 1000).toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
+  const yoy = prev ? (avg(data) / avg(prev) - 1) * 100 : 8.5;
+  $("#avgPrice").textContent = `₹${avg(data).toFixed(2)} L`;
   $("#yoy").textContent = `▲ ${yoy.toFixed(1)}%`;
 }
 $("#trendTabs").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  $$("#trendTabs button").forEach((x) => x.classList.remove("active"));
-  b.classList.add("active");
+  $$("#trendTabs button").forEach((x) => x.classList.toggle("active", x === b));
   renderChart(+b.dataset.year);
 });
 
 /* ================= TOOLS ================= */
+function openTool(name) {
+  $$("#toolTabs button").forEach((x) => x.classList.toggle("active", x.dataset.tool === name));
+  $$(".tool-panel").forEach((x) => x.classList.toggle("active", x.id === "tool-" + name));
+}
 $("#toolTabs").addEventListener("click", (e) => {
   const b = e.target.closest("button");
-  if (!b) return;
-  $$("#toolTabs button").forEach((x) => x.classList.remove("active"));
-  $$(".tool-panel").forEach((x) => x.classList.remove("active"));
-  b.classList.add("active");
-  $("#tool-" + b.dataset.tool).classList.add("active");
+  if (b) openTool(b.dataset.tool);
 });
+
+function calcHapus() {
+  const trees = +$("#trees").value, dz = +$("#yield").value, price = +$("#doz").value, cost = +$("#cost").value;
+  const gross = trees * dz * price, upkeep = (gross * cost) / 100;
+  $("#treesVal").textContent = trees;
+  $("#yieldVal").textContent = dz;
+  $("#dozVal").textContent = inr(price);
+  $("#costVal").textContent = cost + "%";
+  $("#fruitVal").textContent = (trees * dz * 12).toLocaleString("en-IN");
+  $("#grossVal").textContent = inr(gross);
+  $("#upkeepVal").textContent = inr(upkeep);
+  $("#netVal").textContent = inr(gross - upkeep);
+}
+["trees", "yield", "doz", "cost"].forEach((id) => $("#" + id).addEventListener("input", calcHapus));
+
+function calcUnit() {
+  const v = +$("#unitIn").value || 0;
+  const out = (v * +$("#unitFrom").value) / +$("#unitTo").value;
+  $("#unitOut").textContent = `${out.toLocaleString("en-IN", { maximumFractionDigits: 3 })} ${$("#unitTo").selectedOptions[0].text}`;
+}
+["unitIn", "unitFrom", "unitTo"].forEach((id) => $("#" + id).addEventListener("input", calcUnit));
 
 function calcEMI() {
   const P = +$("#loan").value, r = +$("#rate").value / 1200, n = +$("#tenure").value * 12;
   const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-  const total = emi * n, interest = total - P;
+  const total = emi * n;
   $("#loanVal").textContent = inr(P);
   $("#rateVal").textContent = $("#rate").value + "%";
   $("#tenureVal").textContent = $("#tenure").value + " years";
   $("#emiVal").textContent = inr(emi);
   $("#prinVal").textContent = inr(P);
-  $("#intVal").textContent = inr(interest);
+  $("#intVal").textContent = inr(total - P);
   $("#totVal").textContent = inr(total);
   const pct = (P / total) * 100;
   $("#donut").style.background = `conic-gradient(var(--navy) 0 ${pct}%, var(--primary) ${pct}% 100%)`;
 }
 ["loan", "rate", "tenure"].forEach((id) => $("#" + id).addEventListener("input", calcEMI));
 
-function calcStamp() {
-  const v = +$("#propVal").value || 0;
-  const rate = $("#buyer").value === "f" ? 0.05 : 0.06;
-  const sd = v * rate, reg = v > 3000000 ? 30000 : v * 0.01;
-  $("#sdVal").textContent = inr(sd) + ` (${rate * 100}%)`;
-  $("#regVal").textContent = inr(reg);
-  $("#sdTot").textContent = inr(sd + reg);
-}
-["propVal", "buyer"].forEach((id) => $("#" + id).addEventListener("input", calcStamp));
-
-function calcUnit() {
-  const v = +$("#unitIn").value || 0;
-  const out = (v * +$("#unitFrom").value) / +$("#unitTo").value;
-  const toName = $("#unitTo").selectedOptions[0].text;
-  $("#unitOut").textContent = `${out.toLocaleString("en-IN", { maximumFractionDigits: 3 })} ${toName}`;
-}
-["unitIn", "unitFrom", "unitTo"].forEach((id) => $("#" + id).addEventListener("input", calcUnit));
-
 /* ================= TESTIMONIALS ================= */
 $("#testiTrack").innerHTML = testimonials.map((t) => `
   <div class="testi">
-    <div class="stars">★★★★★</div>
-    <p>“${t.q}”</p>
-    <div class="who"><div class="avatar" style="background:${t.c}">${t.n[0]}</div><div><b>${t.n}</b><span>${t.r}</span></div></div>
+    <div class="quote-mark">“</div>
+    <p>${t.q}</p>
+    <div class="who"><div class="avatar" style="background:${t.c}">${t.n.replace("The ", "")[0]}</div><div><b>${t.n}</b><span>${t.r}</span></div></div>
   </div>`).join("");
-$("#testiDots").innerHTML = testimonials.map((_, i) => `<button data-i="${i}" class="${i ? "" : "active"}"></button>`).join("");
+$("#testiDots").innerHTML = testimonials.map((_, i) => `<button data-i="${i}" class="${i ? "" : "active"}" aria-label="Story ${i + 1}"></button>`).join("");
 let tIdx = 0;
 function goTesti(i) {
   tIdx = i;
@@ -493,7 +492,7 @@ function goTesti(i) {
   $$("#testiDots button").forEach((d, j) => d.classList.toggle("active", j === i));
 }
 $("#testiDots").addEventListener("click", (e) => e.target.dataset.i && goTesti(+e.target.dataset.i));
-setInterval(() => goTesti((tIdx + 1) % testimonials.length), 5000);
+setInterval(() => goTesti((tIdx + 1) % testimonials.length), 6000);
 
 /* ================= FAQ ================= */
 $("#faq").innerHTML = faqs.map(([q, a]) => `
@@ -517,18 +516,19 @@ $("#faq").addEventListener("click", (e) => {
 $("#leadForm").addEventListener("submit", (e) => {
   e.preventDefault();
   e.target.reset();
-  toast("✅ Thanks! Our property expert will call you within 30 minutes.");
+  toast("✅ धन्यवाद! Our Konkan expert will call you within 30 minutes.");
 });
 
 /* ================= REVEAL ON SCROLL ================= */
 const revealObs = new IntersectionObserver((entries) => {
   entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visible"); revealObs.unobserve(e.target); } });
 }, { threshold: 0.12 });
-$$(".reveal, .why, .section-head").forEach((el) => { el.classList.add("reveal"); revealObs.observe(el); });
+$$(".why, .section-head, .paper, .timeline li, .cat").forEach((el) => { el.classList.add("reveal"); revealObs.observe(el); });
 
 /* ================= INIT ================= */
-renderProjects();
+renderProperties();
+renderDestinations();
 renderChart(2026);
-calcEMI();
-calcStamp();
+calcHapus();
 calcUnit();
+calcEMI();

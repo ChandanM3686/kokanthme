@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin | Koknat Me</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+  <script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+  <!-- Login -->
+  <section class="login" id="login" hidden>
+    <form class="login-card" id="loginForm">
+      <img src="/img/logo.svg" alt="" width="56" height="70" />
+      <h1>Koknat Me Admin</h1>
+      <p class="muted">Manage properties, brochures and enquiries</p>
+      <label>Username<input name="username" autocomplete="username" required /></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
+      <p class="err" id="loginErr" aria-live="polite"></p>
+      <button class="btn primary block" type="submit">Log in</button>
+      <a class="muted small" href="/">← Back to website</a>
+    </form>
+  </section>
+
+  <!-- App -->
+  <div class="app" id="app" hidden>
+    <aside class="side" id="side">
+      <a class="brand" href="/" target="_blank" rel="noopener"><img src="/img/logo.svg" alt="" width="34" height="42" /><span>KOKNAT ME<small>Admin</small></span></a>
+      <nav>
+        <a href="#dashboard" data-view="dashboard"><svg class="ico"><use href="/img/icons.svg#i-sunset"></use></svg>Dashboard</a>
+        <a href="#properties" data-view="properties"><svg class="ico"><use href="/img/icons.svg#i-kaularu"></use></svg>Properties</a>
+        <a href="#enquiries" data-view="enquiries"><svg class="ico"><use href="/img/icons.svg#i-chat"></use></svg>Enquiries &amp; Visits <span class="count" id="newCount" hidden></span></a>
+        <a href="#settings" data-view="settings"><svg class="ico"><use href="/img/icons.svg#i-phone"></use></svg>Contact &amp; WhatsApp</a>
+      </nav>
+      <div class="side-foot">
+        <a href="/" target="_blank" rel="noopener" class="btn ghost block">View website ↗</a>
+        <button class="btn ghost block" id="logout">Log out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
+        <h2 id="viewTitle">Dashboard</h2>
+        <span class="who" id="who"></span>
+      </header>
+      <div class="banner" id="storageBanner" hidden></div>
+      <div id="view"></div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

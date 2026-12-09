@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESC}}" />
+  <meta name="theme-color" content="#0e4d34" />
+  <link rel="canonical" href="{{URL}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{TITLE}}" />
+  <meta property="og:description" content="{{DESC}}" />
+  <meta property="og:image" content="{{IMAGE}}" />
+  <meta property="og:url" content="{{URL}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/vendor/gsap/gsap.min.js" defer></script>
+  <script src="/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="/js/property.js"></script>
+</head>
+<body class="has-mobile-bar">
+  <div id="km-data" hidden data-json="{{DATA}}"></div>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Koknat Me home">
+        <span class="logo-mark"><img src="/img/logo.svg" alt="" width="40" height="50" /></span><span class="logo-text">KOKNAT ME<small>Real Estate &amp; Plots</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="/#properties">All properties</a>
+        <a href="/#destinations">Destinations</a>
+        <a href="/#tools">Tools</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-wa hide-sm" data-wa="" id="headWa"><svg class="ico"><use href="/img/icons.svg#i-whatsapp"></use></svg> WhatsApp</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="pd"></main>
+
+  <section class="container similar" id="similarWrap" hidden>
+    <div class="section-head"><div><span class="eyebrow">You may also like</span><h2 class="h2">More in the Konkan</h2></div></div>
+    <div class="project-grid" id="similar"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-wave"></div>
+    <div class="container footer-grid">
+      <div>
+        <a href="/" class="logo light"><span class="logo-mark"><img src="/img/logo.svg" alt="" /></span><span class="logo-text">KOKNAT ME<small>Real Estate &amp; Plots</small></span></a>
+        <p class="mr foot-mr">स्वप्न • नियोजन • गुंतवणूक • प्रगती</p>
+        <div class="contact-lines">
+          <span data-phone-wrap><a data-phone href="#"><svg class="ico"><use href="/img/icons.svg#i-phone"></use></svg><span data-text></span></a></span>
+          <span data-email-wrap><a data-email href="#"><svg class="ico"><use href="/img/icons.svg#i-chat"></use></svg><span data-text></span></a></span>
+        </div>
+      </div>
+      <div class="footer-links"><h5>Explore</h5><a href="/#properties">All properties</a><a href="/#destinations">Destinations</a><a href="/#tools">Orchard calculator</a></div>
+      <div class="footer-links"><h5>Help</h5><a href="/#contact">FAQs</a><a href="/#contact">Request a call back</a></div>
+      <div class="footer-links"><h5>Districts</h5><a href="/#destinations">Raigad</a><a href="/#destinations">Ratnagiri</a><a href="/#destinations">Sindhudurg</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© Koknat Me. Made with love and sol kadhi on the Konkan coast.</span><a href="/admin" rel="nofollow">Admin</a></div>
+  </footer>
+
+  <div class="wa-float">
+    <span class="wa-label">Ask about this property</span>
+    <a class="wa-btn" data-wa="" id="floatWa" aria-label="Chat on WhatsApp about this property"><svg class="ico"><use href="/img/icons.svg#i-whatsapp"></use></svg></a>
+  </div>
+  <div class="mobile-bar">
+    <a class="btn btn-wa" data-wa="" id="barWa"><svg class="ico"><use href="/img/icons.svg#i-whatsapp"></use></svg> WhatsApp</a>
+    <button class="btn btn-primary" data-book>Book Visit</button>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photos">
+    <button class="lb-close" aria-label="Close"><svg class="ico"><use href="/img/icons.svg#i-close"></use></svg></button>
+    <button class="lb-btn lb-prev" aria-label="Previous photo"><svg class="ico"><use href="/img/icons.svg#i-arrow"></use></svg></button>
+    <img alt="" />
+    <button class="lb-btn lb-next" aria-label="Next photo"><svg class="ico"><use href="/img/icons.svg#i-arrow"></use></svg></button>
+    <span class="lb-count"></span>
+  </div>
+</body>
+</html>

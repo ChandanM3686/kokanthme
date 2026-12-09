@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Koknat Me | Konkan Plots, Hapus Orchards & Sea-View Homes</title>
+  <meta name="description" content="Sea-view plots, Hapus mango orchards, coconut baghs and kaularu homes along the Konkan coast, from Alibag to Vengurla. Papers checked: 7/12, NA, CRZ and title." />
+  <meta name="theme-color" content="#0e4d34" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Koknat Me | Konkan Real Estate & Plots" />
+  <meta property="og:description" content="Own your piece of the Konkan coast. Plots, orchards and homes from Alibag to Vengurla." />
+  <meta property="og:image" content="/img/og.png" />
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/vendor/gsap/gsap.min.js" defer></script>
+  <script src="/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="/js/home.js"></script>
+</head>
+<body class="has-mobile-bar">
+  <a class="sr-only" href="#properties">Skip to properties</a>
+
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <img class="loader-pin" src="/img/logo.svg" alt="" />
+      <div class="loader-word">KOKNAT ME</div>
+      <svg class="loader-wave" viewBox="0 0 160 16"><path d="M2 8c10 0 10-6 20-6s10 6 20 6 10-6 20-6 10 6 20 6 10-6 20-6 10 6 20 6 10-6 20-6 10 6 18 6" fill="none" stroke="#f2b632" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><span class="mr">नमस्कार!</span> Hapus season site visits are open. Book a weekend in the Konkan.</span>
+      <span class="hide-sm" data-phone-wrap><a data-phone href="#"><svg class="ico"><use href="/img/icons.svg#i-phone"></use></svg><span data-text></span></a></span>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Koknat Me home">
+        <span class="logo-mark"><img src="/img/logo.svg" alt="" width="40" height="50" /></span><span class="logo-text">KOKNAT ME<small>Real Estate &amp; Plots</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#properties" data-type-link="Plot">Plots</a>
+        <a href="#properties" data-type-link="Orchard">Orchards</a>
+        <a href="#properties" data-type-link="Bungalow">Homes</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#why">Why Konkan</a>
+        <a href="#tools">Tools</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-wa hide-sm" data-wa="" data-magnetic><svg class="ico"><use href="/img/icons.svg#i-whatsapp"></use></svg> WhatsApp</a>
+        <button class="btn btn-primary" data-book data-magnetic>Book Site Visit</button>
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <svg class="hero-fallback" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241640"/><stop offset=".45" stop-color="#c2506a"/><stop offset=".78" stop-color="#f08a4b"/><stop offset="1" stop-color="#ffc58a"/></linearGradient>
+          <linearGradient id="fsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e08a6a"/><stop offset=".4" stop-color="#4a3a66"/><stop offset="1" stop-color="#1a2347"/></linearGradient>
+        </defs>
+        <rect width="1440" height="640" fill="url(#fsky)"/>
+        <circle cx="980" cy="430" r="66" fill="#fff0c0"/>
+        <rect y="440" width="1440" height="200" fill="url(#fsea)"/>
+        <g fill="#ffe2a0" opacity=".7"><rect x="930" y="452" width="100" height="4" rx="2"/><rect x="948" y="468" width="64" height="4" rx="2"/><rect x="960" y="486" width="40" height="3" rx="2"/></g>
+        <path d="M1080 640V470c70-40 150-50 220-38 60 10 110 28 140 38v170z" fill="#2c1630"/>
+        <path d="M0 640v-80c200-15 360 20 560 40 160 16 300 26 520 10v30z" fill="#1c0f22"/>
+      </svg>
+      <canvas class="hero-canvas" id="sea" aria-hidden="true"></canvas>
+      <div class="hero-shade"></div>
+
+      <div class="hero-content">
+        <div class="tagline">DREAM • PLAN • INVEST • GROW</div>
+        <div class="hero-kicker mr"><span class="line"></span>कोकणात आपलं स्वागत आहे</div>
+        <h1 id="heroTitle" aria-label="Own your piece of the Konkan coast">
+          <span class="split-line"><span>Own your piece</span></span>
+          <span class="split-line"><span>of the <em>Konkan coast</em></span></span>
+        </h1>
+        <p class="hero-sub">Sea-view plots, Hapus orchards, coconut baghs and kaularu homes from <b>Alibag to Vengurla</b>. Every listing has its 7/12, NA and CRZ papers checked by our local team.</p>
+
+        <div class="search-card" role="search">
+          <div class="search-tabs" id="searchTabs">
+            <button class="active" data-type="">All</button>
+            <button data-type="Plot"><svg class="ico"><use href="/img/icons.svg#i-wave"></use></svg>Plots</button>
+            <button data-type="Orchard"><svg class="ico"><use href="/img/icons.svg#i-mango"></use></svg>Orchards</button>
+            <button data-type="Bungalow"><svg class="ico"><use href="/img/icons.svg#i-kaularu"></use></svg>Homes</button>
+            <button data-type="Homestay"><svg class="ico"><use href="/img/icons.svg#i-palm"></use></svg>Homestay</button>
+            <button data-type="Farmhouse"><svg class="ico"><use href="/img/icons.svg#i-coconut"></use></svg>Farmhouse</button>
+          </div>
+          <div class="search-row">
+            <div class="search-input">
+              <svg class="ico" style="color:var(--muted)"><use href="/img/icons.svg#i-search"></use></svg>
+              <label class="sr-only" for="heroSearch">Search</label>
+              <input type="text" id="heroSearch" placeholder="Village, beach or town, e.g. Dapoli, Kashid, Devgad" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggestions" />
+              <ul class="suggestions" id="suggestions" role="listbox"></ul>
+            </div>
+            <label class="sr-only" for="heroDistrict">District</label>
+            <select id="heroDistrict"><option value="">Any district</option><option>Raigad</option><option>Ratnagiri</option><option>Sindhudurg</option></select>
+            <label class="sr-only" for="heroBudget">Budget</label>
+            <select id="heroBudget"><option value="">Any budget</option><option value="0-25">Under ₹25 L</option><option value="25-50">₹25 – 50 L</option><option value="50-100">₹50 L – 1 Cr</option><option value="100-">₹1 Cr+</option></select>
+            <button class="btn btn-primary btn-search" id="heroSearchBtn">Search</button>
+          </div>
+          <div class="search-extras">
+            <span class="muted">Popular:</span>
+            <button class="chip" data-loc="Alibag">Alibag</button>
+            <button class="chip" data-loc="Kashid">Kashid</button>
+            <button class="chip" data-loc="Dapoli">Dapoli</button>
+            <button class="chip" data-loc="Ganpatipule">Ganpatipule</button>
+            <button class="chip" data-loc="Devgad">Devgad</button>
+            <button class="chip" data-loc="Malvan">Malvan</button>
+            <span class="note"><svg class="ico"><use href="/img/icons.svg#i-train"></use></svg>Near Konkan Railway</span>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div><b><span class="counter" data-target="720">720</span> km</b><span>of coastline we cover</span></div>
+          <div><b class="counter" data-target="3">3</b><span>districts: Raigad, Ratnagiri, Sindhudurg</span></div>
+          <div><b><span class="counter" data-target="7">7</span> papers</b><span>checked before we list a plot</span></div>
+          <div><b>0%</b><span>hidden charges. Clear price, clear title.</span></div>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"></div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee"></div>
+    </div>
+
+    <section class="container categories" aria-label="Browse by type">
+      <a href="#properties" class="cat reveal-up" data-type="Plot"><span class="cat-ico"><svg class="ico"><use href="/img/icons.svg#i-wave"></use></svg></span>Sea-View Plots</a>
+      <a href="#properties" class="cat reveal-up" data-type="Orchard"><span class="cat-ico"><svg class="ico"><use href="/img/icons.svg#i-mango"></use></svg></span>Hapus &amp; Kaju Orchards</a>
+      <a href="#properties" class="cat reveal-up" data-type="Bungalow"><span class="cat-ico"><svg class="ico"><use href="/img/icons.svg#i-kaularu"></use></svg></span>Kaularu Homes</a>
+      <a href="#properties" class="cat reveal-up" data-type="Homestay"><span class="cat-ico"><svg class="ico"><use href="/img/icons.svg#i-palm"></use></svg></span>Homestay Land</a>
+      <a href="#properties" class="cat reveal-up" data-type="Farmhouse"><span class="cat-ico"><svg class="ico"><use href="/img/icons.svg#i-coconut"></use></svg></span>Farmhouses</a>
+      <a href="#tools" class="cat reveal-up" data-tool="hapus"><span class="cat-ico"><svg class="ico"><use href="/img/icons.svg#i-sunset"></use></svg></span>Orchard Income</a>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal-up">
+            <span class="eyebrow">Koknat Me picks <span class="mr">· खास निवड</span></span>
+            <h2 class="h2">Featured Konkan Properties</h2>
+          </div>
+          <div class="slider-nav">
+            <button class="round-btn" id="featPrev" aria-label="Previous"><svg class="ico" style="transform:rotate(180deg)"><use href="/img/icons.svg#i-arrow"></use></svg></button>
+            <button class="round-btn" id="featNext" aria-label="Next"><svg class="ico"><use href="/img/icons.svg#i-arrow"></use></svg></button>
+          </div>
+        </div>
+        <div class="featured-track" id="featuredTrack"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+      </div>
+    </section>
+
+    <!-- LISTINGS -->
+    <section class="section section-sand" id="properties">
+      <div class="wave-top"></div>
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal-up">
+            <span class="eyebrow mr">लाल मातीतलं घर</span>
+            <h2 class="h2">Find Your Place in the Konkan</h2>
+            <p class="muted" id="resultCount" aria-live="polite">Loading properties…</p>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-group" id="typeFilter">
+            <button class="pill active" data-type="">All</button>
+            <button class="pill" data-type="Plot">Plots</button>
+            <button class="pill" data-type="Orchard">Orchards</button>
+            <button class="pill" data-type="Bungalow">Homes</button>
+            <button class="pill" data-type="Homestay">Homestay</button>
+            <button class="pill" data-type="Farmhouse">Farmhouse</button>
+          </div>
+          <div class="filter-selects">
+            <select id="districtFilter" aria-label="District"><option value="">District: All</option><option>Raigad</option><option>Ratnagiri</option><option>Sindhudurg</option></select>
+            <select id="budgetFilter" aria-label="Budget"><option value="">Budget: Any</option><option value="0-25">Under ₹25 L</option><option value="25-50">₹25 – 50 L</option><option value="50-100">₹50 L – 1 Cr</option><option value="100-">₹1 Cr+</option></select>
+            <select id="sortFilter" aria-label="Sort"><option value="">Sort: Recommended</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select>
+            <button class="btn btn-ghost" id="clearFilters">Clear</button>
+          </div>
+        </div>
+        <div class="project-grid" id="projectGrid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+        <div class="empty" id="emptyState" hidden>
+          <p>Nothing matches these filters yet. New plots come in every week.</p>
+          <a class="btn btn-wa" data-wa="Namaskar! I couldn't find what I need on the website. Can you help me find a property in the Konkan?"><svg class="ico"><use href="/img/icons.svg#i-whatsapp"></use></svg> Tell us what you need</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section class="section" id="destinations">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal-up">
+            <span class="eyebrow">From Alibag to Vengurla</span>
+            <h2 class="h2">Explore the Konkan, Town by Town</h2>
+          </div>
+          <div class="district-tabs" id="districtTabs">
+            <button class="active" data-d="">All</button>
+            <button data-d="Raigad">Raigad</button>
+            <button data-d="Ratnagiri">Ratnagiri</button>
+            <button data-d="Sindhudurg">Sindhudurg</button>
+          </div>
+        </div>
+        <div class="locality-grid" id="localityGrid"></div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="section section-laterite" id="why">
+      <div class="container">
+        <div class="section-head center">
+          <div class="reveal-up">
+            <span class="eyebrow mr">आपलं कोकण</span>
+            <h2 class="h2">Why Families Are Coming Back to the Konkan</h2>
+          </div>
+        </div>
+        <div class="why-grid">
+          <div class="why reveal-up"><span class="w-ico"><svg class="ico"><use href="/img/icons.svg#i-bridge"></use></svg></span><h4>Closer than ever</h4><p>Atal Setu, the Ro-Ro ferry to Mandwa and the Mumbai–Goa highway work have cut travel times from Mumbai.</p></div>
+          <div class="why reveal-up"><span class="w-ico"><svg class="ico"><use href="/img/icons.svg#i-mango"></use></svg></span><h4>Land that pays back</h4><p>Hapus, kaju, naral and supari orchards earn every season while the land itself grows in value.</p></div>
+          <div class="why reveal-up"><span class="w-ico"><svg class="ico"><use href="/img/icons.svg#i-kaularu"></use></svg></span><h4>The homestay boom</h4><p>Weekend tourism to Kashid, Dapoli, Ganpatipule and Tarkarli keeps homestays booked through the season.</p></div>
+          <div class="why reveal-up"><span class="w-ico"><svg class="ico"><use href="/img/icons.svg#i-rain"></use></svg></span><h4>A slower life</h4><p>Monsoon waterfalls, temple bells at dawn and fresh fish at the jetty. The village life your aaji talks about.</p></div>
+          <div class="why reveal-up"><span class="w-ico"><svg class="ico"><use href="/img/icons.svg#i-fort"></use></svg></span><h4>History at your door</h4><p>Murud-Janjira, Sindhudurg and Vijaydurg sea forts, Peshwa-era towns and old temples.</p></div>
+          <div class="why reveal-up"><span class="w-ico"><svg class="ico"><use href="/img/icons.svg#i-shield"></use></svg></span><h4>Local people, honest deals</h4><p>Our team is from these villages. We speak to the gram panchayat, the talathi and the seller for you.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY (pinned horizontal on desktop) -->
+    <section class="journey" id="journey">
+      <div class="journey-inner">
+        <div class="journey-head reveal-up">
+          <span class="eyebrow" style="color:var(--mango)">Getting there</span>
+          <h2 class="h2">The Konkan Is Getting Closer</h2>
+          <p>New roads, bridges, ferries and airports are making weekend trips easy and pushing land values up along the coast.</p>
+        </div>
+        <div class="journey-track" id="journeyTrack">
+          <div class="j-card"><span class="j-num">01</span><span class="j-ico"><svg class="ico"><use href="/img/icons.svg#i-bridge"></use></svg></span><h4>Atal Setu (MTHL)</h4><p>Mumbai's sea bridge to the mainland shortens the drive towards Alibag and Raigad.</p></div>
+          <div class="j-card"><span class="j-num">02</span><span class="j-ico"><svg class="ico"><use href="/img/icons.svg#i-ferry"></use></svg></span><h4>Ro-Ro ferry to Mandwa</h4><p>Take your car from Bhaucha Dhakka to Mandwa in about an hour, then a short drive to Alibag.</p></div>
+          <div class="j-card"><span class="j-num">03</span><span class="j-ico"><svg class="ico"><use href="/img/icons.svg#i-road"></use></svg></span><h4>Mumbai–Goa Highway</h4><p>Four-laning of NH-66 along the coast is linking Ratnagiri and Sindhudurg faster.</p></div>
+          <div class="j-card"><span class="j-num">04</span><span class="j-ico"><svg class="ico"><use href="/img/icons.svg#i-train"></use></svg></span><h4>Konkan Railway</h4><p>Stations at Khed, Chiplun, Ratnagiri, Kankavli, Kudal and Sawantwadi put most towns within reach.</p></div>
+          <div class="j-card"><span class="j-num">05</span><span class="j-ico"><svg class="ico"><use href="/img/icons.svg#i-plane"></use></svg></span><h4>Two airports</h4><p>Sindhudurg (Chipi) airport in the south and Navi Mumbai airport in the north.</p></div>
+          <div class="j-card"><span class="j-num">06</span><span class="j-ico"><svg class="ico"><use href="/img/icons.svg#i-hodi"></use></svg></span><h4>Then, the coast</h4><p>Red-soil lanes, coconut groves and a hodi coming home at sunset. Welcome to your plot.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAPERS -->
+    <section class="section section-sand">
+      <div class="wave-top"></div>
+      <div class="container">
+        <div class="section-head center">
+          <div class="reveal-up">
+            <span class="eyebrow">No surprises later</span>
+            <h2 class="h2">7 Papers We Check Before Listing Any Plot</h2>
+          </div>
+        </div>
+        <div class="papers">
+          <div class="paper reveal-up"><span class="p-num">01</span><svg class="ico p-ico"><use href="/img/icons.svg#i-doc"></use></svg><h4>7/12 Utara</h4><p class="mr">सातबारा उतारा</p><span>Owner, area and land type from the revenue record</span></div>
+          <div class="paper reveal-up"><span class="p-num">02</span><svg class="ico p-ico"><use href="/img/icons.svg#i-doc"></use></svg><h4>8A Extract</h4><p class="mr">८-अ उतारा</p><span>All land holdings of the seller in that village</span></div>
+          <div class="paper reveal-up"><span class="p-num">03</span><svg class="ico p-ico"><use href="/img/icons.svg#i-doc"></use></svg><h4>Ferfar (Mutation)</h4><p class="mr">फेरफार नोंद</p><span>History of every change of ownership</span></div>
+          <div class="paper reveal-up"><span class="p-num">04</span><svg class="ico p-ico"><use href="/img/icons.svg#i-kaularu"></use></svg><h4>NA Order</h4><p class="mr">बिनशेती आदेश</p><span>Permission to use the land for a home or resort</span></div>
+          <div class="paper reveal-up"><span class="p-num">05</span><svg class="ico p-ico"><use href="/img/icons.svg#i-wave"></use></svg><h4>CRZ Status</h4><p class="mr">सागरी नियमन क्षेत्र</p><span>Coastal rules on how close you can build to the sea</span></div>
+          <div class="paper reveal-up"><span class="p-num">06</span><svg class="ico p-ico"><use href="/img/icons.svg#i-area"></use></svg><h4>Mojni (Survey)</h4><p class="mr">मोजणी</p><span>Official boundary measurement by the land records office</span></div>
+          <div class="paper reveal-up"><span class="p-num">07</span><svg class="ico p-ico"><use href="/img/icons.svg#i-shield"></use></svg><h4>30-Year Title Search</h4><p class="mr">शोध अहवाल</p><span>A lawyer's report that the title is clean</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="section section-dark" id="tools">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal-up">
+            <span class="eyebrow mr">हापूसचा गोडवा</span>
+            <h2 class="h2">Plan Your Konkan Investment</h2>
+          </div>
+        </div>
+        <div class="tools-wrap reveal-up">
+          <div class="tool-tabs" id="toolTabs" role="tablist">
+            <button class="active" data-tool="hapus" role="tab"><svg class="ico"><use href="/img/icons.svg#i-mango"></use></svg>Orchard Income</button>
+            <button data-tool="unit" role="tab"><svg class="ico"><use href="/img/icons.svg#i-area"></use></svg>Guntha Converter</button>
+            <button data-tool="emi" role="tab"><svg class="ico"><use href="/img/icons.svg#i-calendar"></use></svg>Loan EMI</button>
+          </div>
+          <div class="tool-panel active" id="tool-hapus" role="tabpanel">
+            <div class="emi-inputs">
+              <label>Number of Hapus trees <b id="treesVal">100</b><input type="range" id="trees" min="10" max="1000" step="10" value="100" /></label>
+              <label>Dozens per tree per season <b id="yieldVal">10</b><input type="range" id="yield" min="2" max="40" step="1" value="10" /></label>
+              <label>Price per dozen <b id="dozVal">₹600</b><input type="range" id="doz" min="200" max="1500" step="50" value="600" /></label>
+              <label>Upkeep (labour, spray, transport) <b id="costVal">40%</b><input type="range" id="cost" min="10" max="70" step="5" value="40" /></label>
+            </div>
+            <div class="tool-result">
+              <div class="big-out"><svg class="ico"><use href="/img/icons.svg#i-mango"></use></svg><div><small>Estimated income per season</small><b id="netVal">₹0</b></div></div>
+              <ul>
+                <li>Total mangoes <b id="fruitVal">0</b></li>
+                <li>Gross sales <b id="grossVal">₹0</b></li>
+                <li>Upkeep cost <b id="upkeepVal">₹0</b></li>
+              </ul>
+              <p class="muted small">A rough estimate. Yields change with tree age, weather and market.</p>
+            </div>
+          </div>
+          <div class="tool-panel" id="tool-unit" role="tabpanel">
+            <div class="emi-inputs">
+              <label>Value<input type="number" id="unitIn" value="10" min="0" class="num" /></label>
+              <label>From<select id="unitFrom" class="num"><option value="1089" selected>Guntha</option><option value="43560">Acre</option><option value="107639">Hectare</option><option value="1">Sq. Feet</option><option value="10.7639">Sq. Meter</option></select></label>
+              <label>To<select id="unitTo" class="num"><option value="1089">Guntha</option><option value="43560">Acre</option><option value="107639">Hectare</option><option value="1" selected>Sq. Feet</option><option value="10.7639">Sq. Meter</option></select></label>
+            </div>
+            <div class="tool-result">
+              <div class="big-out"><svg class="ico"><use href="/img/icons.svg#i-area"></use></svg><div><small>Converted</small><b id="unitOut">0</b></div></div>
+              <p class="muted small">1 guntha = 1,089 sq.ft · 40 guntha = 1 acre</p>
+            </div>
+          </div>
+          <div class="tool-panel" id="tool-emi" role="tabpanel">
+            <div class="emi-inputs">
+              <label>Loan amount <b id="loanVal">₹30,00,000</b><input type="range" id="loan" min="500000" max="30000000" step="100000" value="3000000" /></label>
+              <label>Interest rate (p.a.) <b id="rateVal">9%</b><input type="range" id="rate" min="6" max="15" step="0.1" value="9" /></label>
+              <label>Tenure <b id="tenureVal">15 years</b><input type="range" id="tenure" min="1" max="30" step="1" value="15" /></label>
+            </div>
+            <div class="tool-result">
+              <div class="big-out"><svg class="ico"><use href="/img/icons.svg#i-calendar"></use></svg><div><small>Monthly EMI</small><b id="emiVal">₹0</b></div></div>
+              <ul>
+                <li>Principal <b id="prinVal">₹0</b></li>
+                <li>Total interest <b id="intVal">₹0</b></li>
+                <li>Total payable <b id="totVal">₹0</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section section-sand">
+      <div class="wave-top"></div>
+      <div class="container">
+        <div class="section-head center">
+          <div class="reveal-up">
+            <span class="eyebrow mr">माझं गाव, माझं कोकण</span>
+            <h2 class="h2">Back to Our Roots</h2>
+          </div>
+        </div>
+        <div class="testi-wrap">
+          <div class="testi-track" id="testiTrack"></div>
+          <div class="testi-dots" id="testiDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT CTA -->
+    <section class="container visit reveal-up">
+      <div class="visit-text">
+        <span class="mr">चला कोकणात!</span>
+        <h3>Come for the plot, stay for the fish thali.</h3>
+        <p>Join a weekend site visit: pickup from Mumbai or Pune, see 3–4 handpicked plots, lunch in a Konkani home and back by Sunday evening.</p>
+        <button class="btn btn-light" data-book data-magnetic><svg class="ico"><use href="/img/icons.svg#i-calendar"></use></svg> Book a Weekend Visit</button>
+      </div>
+      <div class="visit-art" aria-hidden="true">
+        <svg class="ico"><use href="/img/icons.svg#i-palm"></use></svg>
+        <svg class="ico"><use href="/img/icons.svg#i-kaularu"></use></svg>
+        <svg class="ico"><use href="/img/icons.svg#i-hodi"></use></svg>
+      </div>
+    </section>
+
+    <!-- FAQ + CONTACT -->
+    <section class="section" id="contact">
+      <div class="container faq-contact">
+        <div>
+          <div class="reveal-up">
+            <span class="eyebrow">Got questions?</span>
+            <h2 class="h2" style="margin-bottom:20px">Buying Land in the Konkan: FAQs</h2>
+          </div>
+          <div class="faq" id="faq"></div>
+        </div>
+        <div class="contact-card reveal-up">
+          <h3>Talk to a Konkan land expert</h3>
+          <p class="muted">Tell us what you are dreaming of. We'll call you back, usually within 30 minutes.</p>
+          <form class="form" id="leadForm" novalidate>
+            <input name="name" placeholder="Full name" autocomplete="name" required />
+            <div class="phone-field"><span>+91</span><input name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel-national" required /></div>
+            <select name="interest" aria-label="Looking for">
+              <option value="">I am looking for…</option>
+              <option>Sea-view plot</option><option>Hapus / kaju orchard</option><option>Kaularu home / bungalow</option><option>Homestay or resort land</option><option>I want to sell my land</option>
+            </select>
+            <select name="area" aria-label="Preferred area">
+              <option value="">Preferred area</option>
+              <option>Raigad (Alibag, Kashid, Murud, Shrivardhan)</option>
+              <option>Ratnagiri (Dapoli, Guhagar, Ganpatipule)</option>
+              <option>Sindhudurg (Devgad, Malvan, Vengurla)</option>
+            </select>
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label class="check"><input type="checkbox" name="whatsappOptIn" checked /> Send me new plots on WhatsApp</label>
+            <p class="form-error" aria-live="polite"></p>
+            <button class="btn btn-primary btn-block" type="submit">Request a call back</button>
+            <a class="btn btn-wa btn-block" data-wa=""><svg class="ico"><use href="/img/icons.svg#i-whatsapp"></use></svg> Or chat on WhatsApp now</a>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-wave"></div>
+    <div class="container footer-grid">
+      <div>
+        <a href="/" class="logo light"><span class="logo-mark"><img src="/img/logo.svg" alt="" /></span><span class="logo-text">KOKNAT ME<small>Real Estate &amp; Plots</small></span></a>
+        <p>Plots, orchards and homes along the Konkan coast, from Alibag to Vengurla.</p>
+        <p class="mr foot-mr">स्वप्न • नियोजन • गुंतवणूक • प्रगती</p>
+        <div class="contact-lines">
+          <span data-phone-wrap><a data-phone href="#"><svg class="ico"><use href="/img/icons.svg#i-phone"></use></svg><span data-text></span></a></span>
+          <span data-email-wrap><a data-email href="#"><svg class="ico"><use href="/img/icons.svg#i-chat"></use></svg><span data-text></span></a></span>
+          <p data-address hidden></p>
+        </div>
+        <div class="socials">
+          <a data-social="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="/img/icons.svg#i-instagram"></use></svg></a>
+          <a data-social="facebook" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico"><use href="/img/icons.svg#i-facebook"></use></svg></a>
+          <a data-social="youtube" target="_blank" rel="noopener" aria-label="YouTube"><svg class="ico"><use href="/img/icons.svg#i-youtube"></use></svg></a>
+        </div>
+      </div>
+      <div class="footer-links"><h5>Raigad</h5><a href="#properties" data-q="Alibag">Alibag</a><a href="#properties" data-q="Kashid">Kashid</a><a href="#properties" data-q="Murud">Murud</a><a href="#properties" data-q="Shrivardhan">Shrivardhan</a><a href="#properties" data-q="Diveagar">Diveagar</a></div>
+      <div class="footer-links"><h5>Ratnagiri</h5><a href="#properties" data-q="Dapoli">Dapoli</a><a href="#properties" data-q="Guhagar">Guhagar</a><a href="#properties" data-q="Ganpatipule">Ganpatipule</a><a href="#properties" data-q="Ratnagiri">Ratnagiri</a></div>
+      <div class="footer-links"><h5>Sindhudurg</h5><a href="#properties" data-q="Devgad">Devgad</a><a href="#properties" data-q="Malvan">Malvan</a><a href="#properties" data-q="Vengurla">Vengurla</a><a href="#properties" data-q="Sawantwadi">Sawantwadi</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> Koknat Me. Made with love and sol kadhi on the Konkan coast.</span><a href="/admin" rel="nofollow">Admin</a></div>
+  </footer>
+
+  <div class="wa-float">
+    <span class="wa-label">Namaskar! Chat with us</span>
+    <a class="wa-btn" data-wa="" aria-label="Chat with Koknat Me on WhatsApp"><svg class="ico"><use href="/img/icons.svg#i-whatsapp"></use></svg></a>
+  </div>
+  <div class="mobile-bar">
+    <a class="btn btn-wa" data-wa=""><svg class="ico"><use href="/img/icons.svg#i-whatsapp"></use></svg> WhatsApp</a>
+    <button class="btn btn-primary" data-book>Book Visit</button>
+  </div>
+</body>
+</html>
